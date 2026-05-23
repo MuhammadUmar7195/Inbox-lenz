@@ -1,0 +1,144 @@
+import type { PlasmoCSConfig } from "plasmo";
+import cssText from "data-text:../style.css";
+import { useCallback, useEffect, useState } from "react";
+import type { ThreadInsight } from "@inbox-lenz/shared";
+import { InsightPanel } from "~components/InsightPanel";
+import { processThread as apiProcessThread } from "~services/api";
+import { parseGmailThread } from "~services/gmail-parser";
+import { parseOutlookThread } from "~services/outlook-parser";
+import { getLocalInsight, setLocalInsight } from "~services/storage";
+
+export const config: PlasmoCSConfig = {
+  matches: [
+    "https://mail.google.com/*",
+    "https://outlook.live.com/*",
+    "https://outlook.office.com/*",
+    "https://outlook.office365.com/*",
+  ],
+  run_at: "document_idle",
+};
+
+export const getStyle = () => {
+  const style = document.createElement("style");
+  style.textContent = cssText;
+  return style;
+};
+
+const PANEL_ID = "inbox-lenz-root";
+const FAB_ID = "inbox-lenz-fab";
+
+function getProvider(): "gmail" | "outlook" {
+  return location.hostname.includes("mail.google.com") ? "gmail" : "outlook";
+}
+
+function parseThread() {
+  const provider = getProvider();
+  const parsed =
+    provider === "gmail" ? parseGmailThread() : parseOutlookThread();
+  return parsed ? { ...parsed, provider } : null;
+}
+
+function InboxLenzWidget() {
+  const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [insight, setInsight] = useState<ThreadInsight | null>(null);
+  const [cached, setCached] = useState(false);
+
+  const runSummarize = useCallback(async (force = false) => {
+    const parsed = parseThread();
+    if (!parsed) {
+      setError("Could not parse this email thread. Open a conversation first.");
+      return;
+    }
+
+    const cacheKey = `${parsed.provider}:${parsed.threadId}`;
+    if (!force) {
+      const local = await getLocalInsight(cacheKey);
+      if (local) {
+        setInsight(local);
+        setCached(true);
+        setOpen(true);
+        return;
+      }
+    }
+
+    setLoading(true);
+    setError(null);
+
+    try {
+      const res = await apiProcessThread({
+        threadId: parsed.threadId,
+        subject: parsed.subject,
+        provider: parsed.provider,
+        messages: parsed.messages,
+      });
+      setInsight(res.insight);
+      setCached(res.cached);
+      await setLocalInsight(cacheKey, res.insight);
+      setOpen(true);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Failed to summarize");
+      setOpen(true);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    const onMessage = (
+      msg: { type?: string },
+      _sender: chrome.runtime.MessageSender,
+      sendResponse: (r: unknown) => void,
+    ) => {
+      if (msg.type === "SUMMARIZE_THREAD") {
+        runSummarize(true).then(() => sendResponse({ ok: true }));
+        return true;
+      }
+    };
+    chrome.runtime.onMessage.addListener(onMessage);
+    return () => chrome.runtime.onMessage.removeListener(onMessage);
+  }, [runSummarize]);
+
+  const copyReply = async (text: string) => {
+    await navigator.clipboard.writeText(text);
+  };
+
+  return (
+    <>
+      <button
+        id={FAB_ID}
+        type="button"
+        onClick={() => (open ? setOpen(false) : runSummarize())}
+        className="fixed bottom-6 right-6 z-[99999] flex h-12 items-center gap-2 rounded-full bg-brand-600 px-4 text-sm font-semibold text-white shadow-lg hover:bg-brand-700"
+      >
+        {loading ? "…" : "⚡"} Inbox Lenz
+      </button>
+
+      {open && (
+        <div
+          id={PANEL_ID}
+          className="fixed bottom-20 right-6 z-[99998] w-[380px] overflow-hidden rounded-xl border border-gray-200 bg-white shadow-2xl"
+        >
+          {insight ? (
+            <InsightPanel
+              insight={insight}
+              cached={cached}
+              loading={loading}
+              error={error}
+              onRefresh={() => runSummarize(true)}
+              onCopyReply={copyReply}
+              onClose={() => setOpen(false)}
+            />
+          ) : (
+            <div className="p-4 text-sm text-gray-600">
+              {loading ? "Analyzing thread…" : (error ?? "No insight yet.")}
+            </div>
+          )}
+        </div>
+      )}
+    </>
+  );
+}
+
+export default InboxLenzWidget;

@@ -1,0 +1,38 @@
+{
+  "name": "@inbox-lenz/extension",
+  "displayName": "Inbox Lenz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turn email threads into actionable knowledge inside Gmail and Outlook",
+  "scripts": {
+    "dev": "plasmo dev",
+    "build": "plasmo build",
+    "package": "plasmo package"
+  },
+  "dependencies": {
+    "@inbox-lenz/shared": "workspace:*",
+    "plasmo": "^0.90.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.323",
+    "@types/react": "^18.3.20",
+    "@types/react-dom": "^18.3.6",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.3"
+  },
+  "manifest": {
+    "host_permissions": [
+      "https://mail.google.com/*",
+      "https://outlook.live.com/*",
+      "https://outlook.office.com/*",
+      "https://outlook.office365.com/*",
+      "http://localhost:3001/*",
+      "http://127.0.0.1:3001/*"
+    ],
+    "permissions": ["storage", "activeTab"]
+  }
+}
