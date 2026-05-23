@@ -1,0 +1,23 @@
+{
+  "name": "inbox-lenz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turn overloaded email inboxes into actionable knowledge",
+  "scripts": {
+    "dev": "concurrently -n backend,ext -c blue,green \"pnpm --filter @inbox-lenz/backend dev\" \"pnpm --filter @inbox-lenz/extension dev\"",
+    "dev:backend": "pnpm --filter @inbox-lenz/backend dev",
+    "dev:extension": "pnpm --filter @inbox-lenz/extension dev",
+    "build": "pnpm -r build",
+    "db:generate": "pnpm --filter @inbox-lenz/backend db:generate",
+    "db:migrate": "pnpm --filter @inbox-lenz/backend db:migrate",
+    "db:push": "pnpm --filter @inbox-lenz/backend db:push"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3"
+  },
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=20"
+  }
+}
