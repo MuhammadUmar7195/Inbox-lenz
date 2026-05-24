@@ -4,7 +4,7 @@ export const config = {
   port: Number(process.env.PORT ?? 3001),
   databaseUrl:
     process.env.DATABASE_URL ??
-    "postgresql://inboxlenz:inboxlenz@localhost:5432/inboxlenz",
+    "postgresql://inboxlenz:inboxlenz@localhost:7891/inboxlenz",
   redisUrl: process.env.REDIS_URL ?? "redis://localhost:6379",
   clerkSecretKey: process.env.CLERK_SECRET_KEY ?? "",
   clerkPublishableKey: process.env.CLERK_PUBLISHABLE_KEY ?? "",
