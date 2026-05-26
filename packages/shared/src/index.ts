@@ -58,8 +58,8 @@ export type UserProfile = {
   id: string;
   email: string;
   plan: "free" | "pro";
-  summariesToday: number;
+  summariesThisWeek: number;
   summariesLimit: number;
 };
 
-export const FREE_DAILY_SUMMARY_LIMIT = 20;
+export const FREE_WEEKLY_SUMMARY_LIMIT = 20;

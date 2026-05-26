@@ -20,4 +20,4 @@ Install → Login (Clerk / dev bypass) → Open email → Extension parses threa
 - `users` — Clerk identity, plan (free/pro)
 - `email_threads` — external thread ID per provider
 - `thread_summaries` — TLDR, actions, contradictions, reply drafts
-- `usage_daily` — free tier daily limits
+- `usage_daily` — per-day usage rows aggregated for weekly free-tier limits

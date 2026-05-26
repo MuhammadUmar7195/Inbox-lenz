@@ -31,8 +31,19 @@
       "https://outlook.office.com/*",
       "https://outlook.office365.com/*",
       "http://localhost:3001/*",
-      "http://127.0.0.1:3001/*"
+      "http://127.0.0.1:3001/*",
+      "http://localhost:3000/*",
+      "http://127.0.0.1:3000/*"
     ],
-    "permissions": ["storage", "activeTab"]
+    "permissions": ["storage", "activeTab", "tabs"],
+    "externally_connectable": {
+      "matches": [
+        "http://localhost:3000/*",
+        "http://127.0.0.1:3000/*",
+        "https://inboxlenz.com/*",
+        "https://www.inboxlenz.com/*",
+        "https://*.inboxlenz.com/*"
+      ]
+    }
   }
 }

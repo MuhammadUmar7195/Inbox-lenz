@@ -7,6 +7,7 @@ import { processThread as apiProcessThread } from "~services/api";
 import { parseGmailThread } from "~services/gmail-parser";
 import { parseOutlookThread } from "~services/outlook-parser";
 import { getLocalInsight, setLocalInsight } from "~services/storage";
+import { webPath } from "~lib/web";
 
 export const config: PlasmoCSConfig = {
   matches: [
@@ -78,7 +79,15 @@ function InboxLenzWidget() {
       await setLocalInsight(cacheKey, res.insight);
       setOpen(true);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Failed to summarize");
+      const msg = e instanceof Error ? e.message : "Failed to summarize";
+      const limitReached =
+        msg.toLowerCase().includes("limit") ||
+        msg.toLowerCase().includes("upgrade");
+      setError(
+        limitReached
+          ? `${msg} Upgrade at ${webPath("/checkout")}`
+          : msg,
+      );
       setOpen(true);
     } finally {
       setLoading(false);

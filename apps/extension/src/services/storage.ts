@@ -1,12 +1,17 @@
 import type { ThreadInsight } from "@inbox-lenz/shared";
 
+declare const chrome: any;
+
 const API_URL_KEY = "apiUrl";
 const AUTH_TOKEN_KEY = "authToken";
 const CACHE_PREFIX = "threadCache:";
 
+const DEFAULT_API_URL =
+  process.env.PLASMO_PUBLIC_API_URL ?? "http://localhost:3001";
+
 export async function getApiUrl(): Promise<string> {
   const { [API_URL_KEY]: url } = await chrome.storage.sync.get(API_URL_KEY);
-  return url ?? "http://localhost:3001";
+  return url ?? DEFAULT_API_URL;
 }
 
 export async function setApiUrl(url: string): Promise<void> {

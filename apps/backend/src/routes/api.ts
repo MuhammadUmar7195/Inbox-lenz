@@ -48,9 +48,9 @@ apiRouter.post("/threads/process", requireAuth, async (req: AuthedRequest, res) 
     const result = await processThread(req.inboxUser!, parsed.data);
     res.json(result);
   } catch (e) {
-    if (e instanceof Error && e.message === "DAILY_LIMIT_REACHED") {
+    if (e instanceof Error && e.message === "WEEKLY_LIMIT_REACHED") {
       res.status(429).json({
-        error: "Daily summary limit reached",
+        error: "Weekly summary limit reached",
         message: "Upgrade to Pro for unlimited summaries.",
       });
       return;

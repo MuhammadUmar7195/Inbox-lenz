@@ -4,8 +4,9 @@
   "private": true,
   "description": "Turn overloaded email inboxes into actionable knowledge",
   "scripts": {
-    "dev": "concurrently -n backend,ext -c blue,green \"pnpm --filter @inbox-lenz/backend dev\" \"pnpm --filter @inbox-lenz/extension dev\"",
+    "dev": "concurrently -n backend,web,ext -c blue,magenta,green \"pnpm --filter @inbox-lenz/backend dev\" \"pnpm --filter @inbox-lenz/web dev\" \"pnpm --filter @inbox-lenz/extension dev\"",
     "dev:backend": "pnpm --filter @inbox-lenz/backend dev",
+    "dev:web": "pnpm --filter @inbox-lenz/web dev",
     "dev:extension": "pnpm --filter @inbox-lenz/extension dev",
     "build": "pnpm -r build",
     "db:generate": "pnpm --filter @inbox-lenz/backend db:generate",

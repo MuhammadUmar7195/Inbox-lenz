@@ -1,6 +1,6 @@
-import { and, desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, gte, lte, sql } from "drizzle-orm";
 import {
-  FREE_DAILY_SUMMARY_LIMIT,
+  FREE_WEEKLY_SUMMARY_LIMIT,
   type EmailMessage,
   type HistoryEntry,
   type ProcessThreadRequest,
@@ -23,6 +23,21 @@ function todayUtc(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
+/** Monday–Sunday week boundaries in UTC (YYYY-MM-DD). */
+function currentWeekRangeUtc(): { start: string; end: string } {
+  const now = new Date();
+  const day = now.getUTCDay();
+  const daysFromMonday = day === 0 ? 6 : day - 1;
+  const monday = new Date(now);
+  monday.setUTCDate(now.getUTCDate() - daysFromMonday);
+  const sunday = new Date(monday);
+  sunday.setUTCDate(monday.getUTCDate() + 6);
+  return {
+    start: monday.toISOString().slice(0, 10),
+    end: sunday.toISOString().slice(0, 10),
+  };
+}
+
 export async function ensureUser(
   clerkId: string,
   email: string,
@@ -41,14 +56,19 @@ export async function ensureUser(
   return created;
 }
 
-async function getSummariesToday(userId: string): Promise<number> {
-  const date = todayUtc();
-  const [row] = await db
-    .select()
+async function getSummariesThisWeek(userId: string): Promise<number> {
+  const { start, end } = currentWeekRangeUtc();
+  const rows = await db
+    .select({ summaryCount: usageDaily.summaryCount })
     .from(usageDaily)
-    .where(and(eq(usageDaily.userId, userId), eq(usageDaily.date, date)))
-    .limit(1);
-  return row?.summaryCount ?? 0;
+    .where(
+      and(
+        eq(usageDaily.userId, userId),
+        gte(usageDaily.date, start),
+        lte(usageDaily.date, end),
+      ),
+    );
+  return rows.reduce((sum, row) => sum + row.summaryCount, 0);
 }
 
 async function incrementUsage(userId: string): Promise<number> {
@@ -64,17 +84,20 @@ async function incrementUsage(userId: string): Promise<number> {
   return row.summaryCount;
 }
 
+function summariesRemainingForFree(used: number): number {
+  return Math.max(0, FREE_WEEKLY_SUMMARY_LIMIT - used);
+}
+
 export async function getUserProfile(
   user: typeof users.$inferSelect,
 ): Promise<UserProfile> {
-  const count = await getSummariesToday(user.id);
-  const limit = user.plan === "pro" ? Infinity : FREE_DAILY_SUMMARY_LIMIT;
+  const count = await getSummariesThisWeek(user.id);
   return {
     id: user.id,
     email: user.email,
     plan: user.plan,
-    summariesToday: count,
-    summariesLimit: user.plan === "pro" ? -1 : FREE_DAILY_SUMMARY_LIMIT,
+    summariesThisWeek: count,
+    summariesLimit: user.plan === "pro" ? -1 : FREE_WEEKLY_SUMMARY_LIMIT,
   };
 }
 
@@ -87,14 +110,12 @@ export async function processThread(
 
   const cachedInsight = await cacheGet<ThreadInsight>(cacheKey);
   if (cachedInsight) {
-    const count = await getSummariesToday(user.id);
+    const count = await getSummariesThisWeek(user.id);
     return {
       insight: cachedInsight,
       cached: true,
       summariesRemaining:
-        user.plan === "pro"
-          ? null
-          : Math.max(0, FREE_DAILY_SUMMARY_LIMIT - count),
+        user.plan === "pro" ? null : summariesRemainingForFree(count),
     };
   }
 
@@ -150,21 +171,19 @@ export async function processThread(
   if (existingSummary) {
     const insight = summaryRowToInsight(body.threadId, existingSummary);
     await cacheSet(cacheKey, insight);
-    const count = await getSummariesToday(user.id);
+    const count = await getSummariesThisWeek(user.id);
     return {
       insight,
       cached: true,
       summariesRemaining:
-        user.plan === "pro"
-          ? null
-          : Math.max(0, FREE_DAILY_SUMMARY_LIMIT - count),
+        user.plan === "pro" ? null : summariesRemainingForFree(count),
     };
   }
 
   if (user.plan === "free") {
-    const used = await getSummariesToday(user.id);
-    if (used >= FREE_DAILY_SUMMARY_LIMIT) {
-      throw new Error("DAILY_LIMIT_REACHED");
+    const used = await getSummariesThisWeek(user.id);
+    if (used >= FREE_WEEKLY_SUMMARY_LIMIT) {
+      throw new Error("WEEKLY_LIMIT_REACHED");
     }
   }
 
@@ -193,14 +212,12 @@ export async function processThread(
 
   await cacheSet(cacheKey, insight);
 
-  const count = await getSummariesToday(user.id);
+  const count = await getSummariesThisWeek(user.id);
   return {
     insight,
     cached: false,
     summariesRemaining:
-      user.plan === "pro"
-        ? null
-        : Math.max(0, FREE_DAILY_SUMMARY_LIMIT - count),
+      user.plan === "pro" ? null : summariesRemainingForFree(count),
   };
 }
 

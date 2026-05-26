@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import { ClerkProvider } from "@clerk/nextjs";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import { fontBody, fontDisplay } from "@/lib/fonts";
+import { SITE } from "@/lib/site";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: {
+    default: "Inbox Lenz — AI email thread summaries",
+    template: "%s | Inbox Lenz",
+  },
+  description: SITE.tagline,
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <ClerkProvider>
+      <html
+        lang="en"
+        className={`${fontDisplay.variable} ${fontBody.variable}`}
+        suppressHydrationWarning
+      >
+        <body className="flex min-h-screen flex-col bg-page">
+          <ThemeProvider>
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </ThemeProvider>
+        </body>
+      </html>
+    </ClerkProvider>
+  );
+}
