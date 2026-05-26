@@ -80,7 +80,7 @@ function IndexPopup() {
       {!hasToken ? (
         <section className="mb-4 rounded-lg border border-brand-100 bg-brand-50 p-4">
           <p className="text-sm text-gray-700">
-            Sign in on the website to use free summaries and connect this extension.
+            Sign in on the website to use free summaries and sync your account.
           </p>
           <div className="mt-3 flex gap-2">
             <button
@@ -98,13 +98,6 @@ function IndexPopup() {
               Sign up
             </button>
           </div>
-          <button
-            type="button"
-            onClick={() => openWeb("/connect-extension")}
-            className="mt-2 w-full text-xs font-medium text-brand-600 hover:underline"
-          >
-            Already signed in? Connect extension
-          </button>
         </section>
       ) : (
         <>

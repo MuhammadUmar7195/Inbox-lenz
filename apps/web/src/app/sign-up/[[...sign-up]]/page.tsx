@@ -1,10 +1,24 @@
 "use client";
 
-import { SignUp } from "@clerk/nextjs";
+import { SignUp, useAuth } from "@clerk/nextjs";
 import { ClerkAuthPanel, useClerkAppearance } from "@/components/ClerkAuthPanel";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 export default function SignUpPage() {
   const appearance = useClerkAppearance();
+  const { isSignedIn } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (isSignedIn) {
+      toast.info("You already sign in and connected. Enjoy your extension!", {
+        id: "already-signed-in",
+      });
+      router.replace("/");
+    }
+  }, [isSignedIn, router]);
 
   return (
     <ClerkAuthPanel>
@@ -12,8 +26,8 @@ export default function SignUpPage() {
         routing="path"
         path="/sign-up"
         signInUrl="/sign-in"
-        forceRedirectUrl="/connect-extension"
-        fallbackRedirectUrl="/connect-extension"
+        forceRedirectUrl="/"
+        fallbackRedirectUrl="/"
         appearance={appearance}
       />
     </ClerkAuthPanel>

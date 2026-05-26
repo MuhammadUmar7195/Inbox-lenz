@@ -29,14 +29,13 @@ export function CheckoutForm() {
           Payment successful (demo)
         </h2>
         <p className="mt-3 text-sm text-green-800 dark:text-green-300/90">
-          Pro is activated for <strong>{email}</strong>. Reconnect the extension if
-          needed, then enjoy unlimited summaries.
+          Pro is activated for <strong>{email}</strong>. Enjoy unlimited summaries.
         </p>
         <Link
-          href="/connect-extension"
+          href="/"
           className="mt-6 inline-flex text-sm font-semibold text-brand-600 hover:underline dark:text-brand-400"
         >
-          Connect extension →
+          Return to home →
         </Link>
       </div>
     );

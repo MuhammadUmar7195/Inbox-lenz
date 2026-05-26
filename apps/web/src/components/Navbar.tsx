@@ -88,12 +88,6 @@ export function Navbar() {
           </SignedOut>
 
           <SignedIn>
-            <Link
-              href="/connect-extension"
-              className="hidden rounded-xl border border-brand-200/80 bg-brand-50/50 px-3 py-2 text-sm font-medium text-brand-700 transition hover:bg-brand-100 sm:inline-block dark:border-brand-500/30 dark:bg-brand-950/40 dark:text-brand-300 dark:hover:bg-brand-950/70"
-            >
-              Connect extension
-            </Link>
             <UserButton
               afterSignOutUrl="/"
               appearance={{
