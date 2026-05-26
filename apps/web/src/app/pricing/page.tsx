@@ -12,7 +12,7 @@ export default function PricingPage() {
       <PageHeader
         label="Plans"
         title="Pricing"
-        description="Free for everyday use. Pro when your inbox never sleeps."
+        description="Free for weekly use. Pro when your inbox never sleeps."
         centered
       />
       <div className="mt-16">

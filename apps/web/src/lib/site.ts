@@ -10,7 +10,7 @@ export const PLANS = {
     id: "free" as const,
     name: "Free",
     price: "$0",
-    period: "forever",
+    period: "/ week",
     summaries: "20 summaries per week",
     features: [
       "Gmail & Outlook support",
@@ -23,7 +23,7 @@ export const PLANS = {
     id: "pro" as const,
     name: "Pro",
     price: "$5",
-    period: "per 3 months",
+    period: "/ month",
     summaries: "Unlimited summaries",
     features: [
       "Everything in Free",
