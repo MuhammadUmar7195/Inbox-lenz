@@ -9,7 +9,6 @@ import { ThemeToggle } from "./ThemeToggle";
 const resourceLinks = [
   { href: "/docs", label: "Documentation" },
   { href: "/faqs", label: "FAQs" },
-  { href: "/support", label: "Support" },
 ];
 
 function navLinkClass(active: boolean) {
@@ -64,6 +63,13 @@ export function Navbar() {
               </div>
             </div>
           </div>
+
+          <Link
+            href="/support"
+            className={`text-sm font-medium transition ${navLinkClass(pathname === "/support")}`}
+          >
+            Support
+          </Link>
         </div>
 
         <div className="flex items-center gap-2 sm:gap-2.5">
@@ -119,6 +125,12 @@ export function Navbar() {
             {link.label}
           </Link>
         ))}
+        <Link
+          href="/support"
+          className={`whitespace-nowrap text-xs font-medium ${navLinkClass(pathname === "/support")}`}
+        >
+          Support
+        </Link>
       </div>
     </header>
   );

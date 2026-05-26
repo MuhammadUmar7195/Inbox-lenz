@@ -17,6 +17,7 @@ export function Footer() {
               links: [
                 { href: "/", label: "Overview" },
                 { href: "/pricing", label: "Pricing" },
+                { href: "/support", label: "Support" },
               ],
             },
             {
@@ -24,7 +25,6 @@ export function Footer() {
               links: [
                 { href: "/docs", label: "Documentation" },
                 { href: "/faqs", label: "FAQs" },
-                { href: "/support", label: "Support" },
               ],
             },
             {

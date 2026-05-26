@@ -13,6 +13,9 @@ export const metadata: Metadata = {
     template: "%s | Inbox Lenz",
   },
   description: SITE.tagline,
+  icons: {
+    icon: "/icon.png",
+  },
 };
 
 export default function RootLayout({
