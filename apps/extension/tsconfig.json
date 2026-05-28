@@ -6,6 +6,7 @@
       "~components/*": ["./src/components/*"],
       "~services/*": ["./src/services/*"]
     },
+    "moduleResolution": "bundler",
     "types": ["node", "chrome"],
     "strict": true
   },

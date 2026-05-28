@@ -1,4 +1,3 @@
-// @ts-ignore: allow importing css as a side-effect in the extension popup
 import type { HistoryEntry, UserProfile } from "@inbox-lenz/shared";
 import { useEffect, useState } from "react";
 import logoUrl from "url:../assets/icon.png";
@@ -67,11 +66,11 @@ function IndexPopup() {
   const webUrl = getWebUrl();
 
   return (
-    <div className="w-[360px] p-4 font-sans text-sm text-gray-900">
+    <div className="inbox-lenz-container w-[360px] p-4 text-sm text-gray-900">
       <header className="mb-4 flex items-center gap-2">
-        <img src={logoUrl} alt="" className="h-9 w-9" />
+        <img src={logoUrl} alt="" className="h-9 w-9 rounded-lg shadow-sm" />
         <div>
-          <h1 className="text-lg font-bold text-brand-700">Inbox Lenz</h1>
+          <h1 className="font-heading text-lg leading-tight text-black">Inbox Lenz</h1>
           <p className="text-xs text-gray-500">
             Understand email threads in under 30 seconds
           </p>
@@ -80,7 +79,7 @@ function IndexPopup() {
 
       {!hasToken ? (
         <section className="mb-4 rounded-lg border border-brand-100 bg-brand-50 p-4">
-          <p className="text-sm text-gray-700">
+          <p className="text-sm font-medium leading-relaxed text-gray-700">
             Sign in on the website to use free summaries and sync your account.
           </p>
           <div className="mt-3 flex gap-2">
@@ -109,9 +108,9 @@ function IndexPopup() {
           )}
 
           {profile && (
-            <section className="mb-4 rounded-lg bg-brand-50 px-3 py-2">
-              <p className="text-xs text-gray-600">{profile.email}</p>
-              <p className="text-xs font-medium text-brand-700">
+            <section className="mb-4 rounded-xl border border-brand-100 bg-brand-50/50 px-3 py-2.5">
+              <p className="text-xs font-medium text-gray-600">{profile.email}</p>
+              <p className="mt-0.5 text-xs font-bold text-brand-700">
                 Plan: {profile.plan}
                 {profile.plan === "free" &&
                   ` · ${profile.summariesThisWeek}/${profile.summariesLimit} summaries this week`}
@@ -120,9 +119,9 @@ function IndexPopup() {
                 <button
                   type="button"
                   onClick={() => openWeb("/checkout")}
-                  className="mt-2 w-full rounded-md bg-brand-600 py-1.5 text-xs font-semibold text-white hover:bg-brand-700"
+                  className="mt-2.5 w-full rounded-lg bg-brand-600 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-700"
                 >
-                  Upgrade plan
+                  Upgrade to Pro
                 </button>
               )}
             </section>
@@ -133,7 +132,7 @@ function IndexPopup() {
               type="button"
               onClick={() => void summarizeActiveTab()}
               disabled={!hasToken}
-              className="w-full rounded-md bg-brand-600 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+              className="w-full rounded-lg bg-brand-600 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-700 disabled:opacity-50"
             >
               Summarize open thread
             </button>
@@ -142,7 +141,7 @@ function IndexPopup() {
           <button
             type="button"
             onClick={() => void loadData()}
-            className="mb-4 w-full rounded-md border border-gray-200 py-1.5 text-xs text-gray-600 hover:bg-gray-50"
+            className="mb-4 w-full rounded-lg border border-gray-200 py-1.5 text-xs font-semibold text-gray-600 transition hover:bg-gray-50"
           >
             Refresh account
           </button>
@@ -151,12 +150,14 @@ function IndexPopup() {
 
       {hasToken && (
         <section>
-          <h2 className="mb-2 text-xs font-semibold uppercase text-gray-500">History</h2>
+          <h2 className="mb-2 text-[11px] font-bold uppercase tracking-wider text-black">
+            History
+          </h2>
           <HistoryPanel items={history} loading={loading} />
         </section>
       )}
 
-      <footer className="mt-4 border-t border-gray-100 pt-3 text-[10px] text-gray-400">
+      <footer className="mt-4 border-t border-gray-100 pt-3 text-[10px] font-medium text-gray-400">
         Auth at {webUrl.replace(/^https?:\/\//, "")} · Install → Sign in → Summarize
       </footer>
     </div>
