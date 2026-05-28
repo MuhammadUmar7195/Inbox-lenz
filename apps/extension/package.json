@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@types/chrome": "^0.0.323",
+    "@types/node": "^22.15.21",
     "@types/react": "^18.3.20",
     "@types/react-dom": "^18.3.6",
     "autoprefixer": "^10.4.21",
@@ -35,14 +36,19 @@
       "http://localhost:3000/*",
       "http://127.0.0.1:3000/*"
     ],
-    "permissions": ["storage", "activeTab", "tabs"],
+    "permissions": [
+      "storage",
+      "activeTab",
+      "tabs",
+      "alarms"
+    ],
     "externally_connectable": {
       "matches": [
         "http://localhost:3000/*",
         "http://127.0.0.1:3000/*",
-        "https://inboxlenz.com/*",
-        "https://www.inboxlenz.com/*",
-        "https://*.inboxlenz.com/*"
+        "https://inboxlenz.app/*",
+        "https://www.inboxlenz.app/*",
+        "https://*.inboxlenz.app/*"
       ]
     }
   }

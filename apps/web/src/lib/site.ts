@@ -1,7 +1,7 @@
 export const SITE = {
   name: "Inbox Lenz",
   tagline: "Turn overloaded email inboxes into actionable knowledge",
-  supportEmail: "support@inboxlenz.com",
+  supportEmail: "support@inboxlenz.app",
   appUrl: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
 } as const;
 

@@ -16,6 +16,9 @@ export const config: PlasmoCSConfig = {
     "https://outlook.live.com/*",
     "https://outlook.office.com/*",
     "https://outlook.office365.com/*",
+    "http://localhost:3000/connect-extension*",
+    "https://inboxlenz.app/connect-extension*",
+    "https://www.inboxlenz.app/connect-extension*",
   ],
   run_at: "document_idle",
 };
@@ -43,6 +46,39 @@ function parseThread() {
 function InboxLenzWidget() {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (window.location.pathname.includes("/connect-extension")) {
+      console.log("On connection page, initiating auto-identification...");
+
+      const announce = () => {
+        window.postMessage(
+          { type: "INBOX_LENZ_EXTENSION_READY", extensionId: chrome.runtime.id },
+          "*",
+        );
+      };
+
+      announce();
+
+      const interval = setInterval(announce, 1000);
+      const timeout = setTimeout(() => clearInterval(interval), 5000);
+
+      const handleMessage = (event: MessageEvent) => {
+        if (event.data?.type === "INBOX_LENZ_PING_EXTENSION") {
+          console.log("Received PING from website, replying with ID...");
+          announce();
+        }
+      };
+      window.addEventListener("message", handleMessage);
+
+      return () => {
+        clearInterval(interval);
+        clearTimeout(timeout);
+        window.removeEventListener("message", handleMessage);
+      };
+    }
+  }, []);
+
   const [error, setError] = useState<string | null>(null);
   const [insight, setInsight] = useState<ThreadInsight | null>(null);
   const [cached, setCached] = useState(false);
@@ -84,11 +120,7 @@ function InboxLenzWidget() {
       const limitReached =
         msg.toLowerCase().includes("limit") ||
         msg.toLowerCase().includes("upgrade");
-      setError(
-        limitReached
-          ? `${msg} Upgrade at ${webPath("/checkout")}`
-          : msg,
-      );
+      setError(limitReached ? `${msg} Upgrade at ${webPath("/checkout")}` : msg);
       setOpen(true);
     } finally {
       setLoading(false);
@@ -114,8 +146,12 @@ function InboxLenzWidget() {
     await navigator.clipboard.writeText(text);
   };
 
+  if (window.location.pathname.includes("/connect-extension")) {
+    return null;
+  }
+
   return (
-    <>
+    <div className="inbox-lenz-container">
       <button
         id={FAB_ID}
         type="button"
@@ -148,7 +184,7 @@ function InboxLenzWidget() {
           )}
         </div>
       )}
-    </>
+    </div>
   );
 }
 

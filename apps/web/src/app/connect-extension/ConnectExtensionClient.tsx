@@ -1,36 +1,66 @@
 "use client";
 
 import { useAuth, useUser } from "@clerk/nextjs";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 
 type Props = {
   extensionId: string;
 };
 
-export function ConnectExtensionClient({ extensionId }: Props) {
+export function ConnectExtensionClient({ extensionId: initialExtensionId }: Props) {
   const { getToken } = useAuth();
   const { user } = useUser();
+  const [detectedId, setDetectedId] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
+
+  const effectiveExtensionId = initialExtensionId || detectedId || "";
+
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      if (
+        event.data?.type === "INBOX_LENZ_EXTENSION_READY" &&
+        event.data?.extensionId
+      ) {
+        console.log("Extension detected:", event.data.extensionId);
+        setDetectedId(event.data.extensionId);
+      }
+    };
+    window.addEventListener("message", handleMessage);
+
+    const ping = () => {
+      window.postMessage({ type: "INBOX_LENZ_PING_EXTENSION" }, "*");
+    };
+
+    const interval = setInterval(() => {
+      if (!detectedId) ping();
+    }, 500);
+
+    const timeout = setTimeout(() => clearInterval(interval), 5000);
+
+    return () => {
+      window.removeEventListener("message", handleMessage);
+      clearInterval(interval);
+      clearTimeout(timeout);
+    };
+  }, [detectedId]);
 
   const connect = useCallback(async () => {
     setStatus("sending");
     setError(null);
 
     try {
-      const token = await getToken();
+      const token = await getToken({ template: "extension" });
       if (!token) {
         throw new Error("Could not get session token. Try signing in again.");
       }
 
-      const extId = extensionId.trim();
+      const extId = effectiveExtensionId.trim();
       if (!extId) {
-        setStatus("ok");
-        setError(
-          "Open this page from the extension popup (Connect account) so we know your extension ID.",
+        throw new Error(
+          "Extension not detected. Please ensure the Inbox Lenz extension is installed, then try clicking 'Refresh page' below.",
         );
-        return;
       }
 
       const chromeApi = (
@@ -79,7 +109,7 @@ export function ConnectExtensionClient({ extensionId }: Props) {
       setStatus("error");
       setError(e instanceof Error ? e.message : "Failed to connect");
     }
-  }, [extensionId, getToken]);
+  }, [effectiveExtensionId, getToken]);
 
   return (
     <div className="mt-10 space-y-4">
@@ -90,14 +120,26 @@ export function ConnectExtensionClient({ extensionId }: Props) {
         </strong>
       </div>
 
-      <button
-        type="button"
-        onClick={() => void connect()}
-        disabled={status === "sending"}
-        className="btn-primary w-full disabled:opacity-60"
-      >
-        {status === "sending" ? "Connecting…" : "Connect extension now"}
-      </button>
+      <div className="space-y-3">
+        <button
+          type="button"
+          onClick={() => void connect()}
+          disabled={status === "sending"}
+          className="btn-primary w-full disabled:opacity-60"
+        >
+          {status === "sending" ? "Connecting…" : "Connect extension now"}
+        </button>
+
+        {!detectedId && status === "idle" && (
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="w-full text-xs text-muted hover:underline"
+          >
+            Extension not detected? Refresh page
+          </button>
+        )}
+      </div>
 
       {status === "ok" && !error && (
         <p className="rounded-xl border border-green-200 bg-green-50/80 px-4 py-3 text-sm text-green-800 dark:border-green-900 dark:bg-green-950/40 dark:text-green-200">

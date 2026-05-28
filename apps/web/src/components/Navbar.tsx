@@ -88,6 +88,12 @@ export function Navbar() {
           </SignedOut>
 
           <SignedIn>
+            <Link
+              href="/connect-extension"
+              className="hidden rounded-xl border border-brand-200 bg-brand-50/50 px-3.5 py-1.5 text-xs font-semibold text-brand-700 transition hover:bg-brand-50 hover:text-brand-800 sm:inline-block dark:border-brand-500/30 dark:bg-brand-950/40 dark:text-brand-300 dark:hover:bg-brand-950/60"
+            >
+              Connect Extension
+            </Link>
             <UserButton
               afterSignOutUrl="/"
               appearance={{
@@ -124,6 +130,12 @@ export function Navbar() {
           className={`whitespace-nowrap text-xs font-medium ${navLinkClass(pathname === "/support")}`}
         >
           Support
+        </Link>
+        <Link
+          href="/connect-extension"
+          className={`whitespace-nowrap text-xs font-medium ${navLinkClass(pathname === "/connect-extension")}`}
+        >
+          Connect Extension
         </Link>
       </div>
     </header>
