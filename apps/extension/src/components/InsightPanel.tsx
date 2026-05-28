@@ -1,4 +1,5 @@
 import type { ThreadInsight } from "@inbox-lenz/shared";
+import logoUrl from "url:../../assets/icon.png";
 
 type Props = {
   insight: ThreadInsight;
@@ -22,12 +23,15 @@ export function InsightPanel({
   return (
     <div className="inbox-lenz-panel font-sans text-sm text-gray-900">
       <header className="flex items-center justify-between border-b border-brand-100 bg-brand-50 px-4 py-3">
-        <div>
-          <h2 className="text-base font-semibold text-brand-700">Inbox Lenz</h2>
-          <p className="text-xs text-gray-500">
-            {cached ? "From cache" : "Fresh insight"}
-            {loading ? " · Updating…" : ""}
-          </p>
+        <div className="flex items-center gap-2">
+          <img src={logoUrl} alt="" className="h-8 w-8 rounded-lg shadow-sm" />
+          <div>
+            <h2 className="text-base font-semibold text-brand-700 leading-tight">Inbox Lenz</h2>
+            <p className="text-[10px] text-gray-500 uppercase tracking-wider font-medium">
+              {cached ? "Cached" : "Live insight"}
+              {loading ? " · Updating…" : ""}
+            </p>
+          </div>
         </div>
         <div className="flex gap-2">
           <button

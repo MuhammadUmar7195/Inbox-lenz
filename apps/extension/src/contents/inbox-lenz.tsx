@@ -2,12 +2,13 @@ import type { PlasmoCSConfig } from "plasmo";
 import cssText from "data-text:../style.css";
 import { useCallback, useEffect, useState } from "react";
 import type { ThreadInsight } from "@inbox-lenz/shared";
+import logoUrl from "url:../../assets/icon.png";
 import { InsightPanel } from "~components/InsightPanel";
 import { processThread as apiProcessThread } from "~services/api";
 import { parseGmailThread } from "~services/gmail-parser";
 import { parseOutlookThread } from "~services/outlook-parser";
 import { getLocalInsight, setLocalInsight } from "~services/storage";
-import { webPath } from "~lib/web";
+import { webPath } from "../lib/web";
 
 export const config: PlasmoCSConfig = {
   matches: [
@@ -119,9 +120,10 @@ function InboxLenzWidget() {
         id={FAB_ID}
         type="button"
         onClick={() => (open ? setOpen(false) : runSummarize())}
-        className="fixed bottom-6 right-6 z-[99999] flex h-12 items-center gap-2 rounded-full bg-brand-600 px-4 text-sm font-semibold text-white shadow-lg hover:bg-brand-700"
+        className="fixed bottom-6 right-6 z-[99999] flex h-12 items-center gap-2 rounded-full bg-brand-600 pl-3 pr-4 text-sm font-semibold text-white shadow-lg hover:bg-brand-700"
       >
-        {loading ? "…" : "⚡"} Inbox Lenz
+        <img src={logoUrl} alt="" className="h-7 w-7" />
+        {loading ? "Analyzing…" : "Inbox Lenz"}
       </button>
 
       {open && (

@@ -1,11 +1,12 @@
+// @ts-ignore: allow importing css as a side-effect in the extension popup
 import "./style.css";
-import logoUrl from "url:../assets/logo.svg";
+import logoUrl from "url:../assets/icon.png";
 import { useEffect, useState } from "react";
 import type { HistoryEntry, UserProfile } from "@inbox-lenz/shared";
 import { HistoryPanel } from "~components/HistoryPanel";
 import { fetchHistory, fetchProfile } from "~services/api";
 import { getAuthToken } from "~services/storage";
-import { getWebUrl, webPath } from "~lib/web";
+import { getWebUrl, webPath } from "./lib/web";
 
 function IndexPopup() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
