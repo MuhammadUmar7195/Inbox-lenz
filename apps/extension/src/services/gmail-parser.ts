@@ -22,9 +22,7 @@ function getSubject(): string {
 
 function parseMessageEl(el: Element, index: number): EmailMessage | null {
   const fromEl =
-    el.querySelector(".gD") ??
-    el.querySelector("[email]") ??
-    el.querySelector(".go");
+    el.querySelector(".gD") ?? el.querySelector("[email]") ?? el.querySelector(".go");
   const dateEl = el.querySelector(".g3");
   const bodyEl =
     el.querySelector(".a3s.aiL") ??
@@ -32,9 +30,7 @@ function parseMessageEl(el: Element, index: number): EmailMessage | null {
     el.querySelector("[dir=ltr]");
 
   const from =
-    fromEl?.getAttribute("email") ??
-    fromEl?.getAttribute("name") ??
-    text(fromEl);
+    fromEl?.getAttribute("email") ?? fromEl?.getAttribute("name") ?? text(fromEl);
   const body = text(bodyEl);
 
   if (!from && !body) return null;

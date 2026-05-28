@@ -1,8 +1,8 @@
 "use client";
 
 import { useAuth, useUser } from "@clerk/nextjs";
-import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
 
 type Props = {
   extensionId: string;
@@ -19,10 +19,7 @@ export function ConnectExtensionClient({ extensionId: initialExtensionId }: Prop
 
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
-      if (
-        event.data?.type === "INBOX_LENZ_EXTENSION_READY" &&
-        event.data?.extensionId
-      ) {
+      if (event.data?.type === "INBOX_LENZ_EXTENSION_READY" && event.data?.extensionId) {
         console.log("Extension detected:", event.data.extensionId);
         setDetectedId(event.data.extensionId);
       }
@@ -134,7 +131,7 @@ export function ConnectExtensionClient({ extensionId: initialExtensionId }: Prop
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="w-full text-xs text-muted hover:underline"
+            className="text-muted w-full text-xs hover:underline"
           >
             Extension not detected? Refresh page
           </button>
@@ -160,9 +157,12 @@ export function ConnectExtensionClient({ extensionId: initialExtensionId }: Prop
         </p>
       )}
 
-      <p className="text-center text-xs text-muted">
+      <p className="text-muted text-center text-xs">
         First time?{" "}
-        <Link href="/sign-up" className="font-semibold text-brand-600 hover:underline dark:text-brand-400">
+        <Link
+          href="/sign-up"
+          className="font-semibold text-brand-600 hover:underline dark:text-brand-400"
+        >
           Create an account
         </Link>
         , then return here from the extension popup.

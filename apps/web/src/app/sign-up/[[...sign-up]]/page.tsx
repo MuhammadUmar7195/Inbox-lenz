@@ -1,9 +1,9 @@
 "use client";
 
-import { SignUp, useAuth } from "@clerk/nextjs";
 import { ClerkAuthPanel, useClerkAppearance } from "@/components/ClerkAuthPanel";
-import { useEffect } from "react";
+import { SignUp, useAuth } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 import { toast } from "sonner";
 
 export default function SignUpPage() {

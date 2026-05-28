@@ -1,12 +1,12 @@
 // @ts-ignore: allow importing css as a side-effect in the extension popup
-import "./style.css";
-import logoUrl from "url:../assets/icon.png";
-import { useEffect, useState } from "react";
 import type { HistoryEntry, UserProfile } from "@inbox-lenz/shared";
+import { useEffect, useState } from "react";
+import logoUrl from "url:../assets/icon.png";
 import { HistoryPanel } from "~components/HistoryPanel";
 import { fetchHistory, fetchProfile } from "~services/api";
 import { getAuthToken } from "~services/storage";
 import { getWebUrl, webPath } from "./lib/web";
+import "./style.css";
 
 function IndexPopup() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -87,7 +87,7 @@ function IndexPopup() {
             <button
               type="button"
               onClick={() => openWeb("/sign-in")}
-              className="flex-1 rounded-md border border-brand-200 bg-white py-2 text-xs font-semibold text-brand-700 hover:bg-brand-50"
+              className="border-brand-200 flex-1 rounded-md border bg-white py-2 text-xs font-semibold text-brand-700 hover:bg-brand-50"
             >
               Sign in
             </button>
@@ -151,9 +151,7 @@ function IndexPopup() {
 
       {hasToken && (
         <section>
-          <h2 className="mb-2 text-xs font-semibold uppercase text-gray-500">
-            History
-          </h2>
+          <h2 className="mb-2 text-xs font-semibold uppercase text-gray-500">History</h2>
           <HistoryPanel items={history} loading={loading} />
         </section>
       )}

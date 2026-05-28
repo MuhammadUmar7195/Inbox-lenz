@@ -1,7 +1,7 @@
-import type { PlasmoCSConfig } from "plasmo";
-import cssText from "data-text:../style.css";
-import { useCallback, useEffect, useState } from "react";
 import type { ThreadInsight } from "@inbox-lenz/shared";
+import cssText from "data-text:../style.css";
+import type { PlasmoCSConfig } from "plasmo";
+import { useCallback, useEffect, useState } from "react";
 import logoUrl from "url:../../assets/icon.png";
 import { InsightPanel } from "~components/InsightPanel";
 import { processThread as apiProcessThread } from "~services/api";
@@ -38,8 +38,7 @@ function getProvider(): "gmail" | "outlook" {
 
 function parseThread() {
   const provider = getProvider();
-  const parsed =
-    provider === "gmail" ? parseGmailThread() : parseOutlookThread();
+  const parsed = provider === "gmail" ? parseGmailThread() : parseOutlookThread();
   return parsed ? { ...parsed, provider } : null;
 }
 
@@ -118,8 +117,7 @@ function InboxLenzWidget() {
     } catch (e) {
       const msg = e instanceof Error ? e.message : "Failed to summarize";
       const limitReached =
-        msg.toLowerCase().includes("limit") ||
-        msg.toLowerCase().includes("upgrade");
+        msg.toLowerCase().includes("limit") || msg.toLowerCase().includes("upgrade");
       setError(limitReached ? `${msg} Upgrade at ${webPath("/checkout")}` : msg);
       setOpen(true);
     } finally {

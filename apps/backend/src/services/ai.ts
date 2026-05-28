@@ -1,10 +1,10 @@
-import OpenAI from "openai";
 import type {
   ActionItem,
   Contradiction,
   EmailMessage,
   ThreadInsight,
 } from "@inbox-lenz/shared";
+import OpenAI from "openai";
 import { config } from "../config.js";
 import {
   chunkMessages,
@@ -133,10 +133,7 @@ export async function generateThreadInsight(
     deadlines: merged.deadlines ?? [],
     contradictions: (merged.contradictions ?? []) as Contradiction[],
     unresolvedQuestions: [
-      ...new Set([
-        ...(merged.unresolvedQuestions ?? []),
-        ...duplicateQuestions,
-      ]),
+      ...new Set([...(merged.unresolvedQuestions ?? []), ...duplicateQuestions]),
     ],
     replyDrafts: merged.replyDrafts ?? [],
     historicalContext: merged.historicalContext ?? null,

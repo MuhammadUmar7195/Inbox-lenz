@@ -11,10 +11,16 @@
     "build": "pnpm -r build",
     "db:generate": "pnpm --filter @inbox-lenz/backend db:generate",
     "db:migrate": "pnpm --filter @inbox-lenz/backend db:migrate",
-    "db:push": "pnpm --filter @inbox-lenz/backend db:push"
+    "db:push": "pnpm --filter @inbox-lenz/backend db:push",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
+    "@types/node": "^22.15.21",
     "concurrently": "^9.1.2",
+    "prettier": "^3.8.3",
+    "prettier-plugin-organize-imports": "^4.3.0",
+    "prettier-plugin-tailwindcss": "^0.8.0",
     "typescript": "^5.8.3"
   },
   "packageManager": "pnpm@9.15.4",

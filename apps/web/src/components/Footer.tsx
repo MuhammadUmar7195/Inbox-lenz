@@ -1,14 +1,16 @@
+import { SITE } from "@/lib/site";
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { SITE } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="border-t border-subtle bg-gray-50/80 dark:bg-zinc-900/50">
+    <footer className="border-subtle border-t bg-gray-50/80 dark:bg-zinc-900/50">
       <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-14 sm:px-6 md:flex-row md:justify-between">
         <div>
           <Logo />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">{SITE.tagline}</p>
+          <p className="text-muted mt-4 max-w-xs text-sm leading-relaxed">
+            {SITE.tagline}
+          </p>
         </div>
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
           {[
@@ -36,7 +38,7 @@ export function Footer() {
             },
           ].map((col) => (
             <div key={col.title}>
-              <h3 className="font-display text-xs font-semibold uppercase tracking-widest text-muted">
+              <h3 className="text-muted font-display text-xs font-semibold uppercase tracking-widest">
                 {col.title}
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm">
@@ -55,7 +57,7 @@ export function Footer() {
           ))}
         </div>
       </div>
-      <div className="border-t border-subtle py-6 text-center text-xs text-muted">
+      <div className="border-subtle text-muted border-t py-6 text-center text-xs">
         © {new Date().getFullYear()} Inbox Lenz. All rights reserved.
       </div>
     </footer>

@@ -61,11 +61,11 @@
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-xl border border-subtle bg-surface px-6 py-3 text-sm font-semibold transition hover:border-brand-200 hover:bg-brand-50/50 active:scale-[0.98] dark:hover:border-brand-500/40 dark:hover:bg-brand-950/50;
+    @apply border-subtle bg-surface inline-flex items-center justify-center rounded-xl border px-6 py-3 text-sm font-semibold transition hover:border-brand-200 hover:bg-brand-50/50 active:scale-[0.98] dark:hover:border-brand-500/40 dark:hover:bg-brand-950/50;
   }
 
   .card {
-    @apply rounded-2xl border border-subtle bg-surface shadow-card transition dark:shadow-card-dark;
+    @apply border-subtle bg-surface rounded-2xl border shadow-card transition dark:shadow-card-dark;
   }
 
   .hero-mesh {
@@ -81,10 +81,8 @@
   }
 
   .grid-pattern {
-    background-image: linear-gradient(
-        rgb(var(--border) / 0.4) 1px,
-        transparent 1px
-      ),
+    background-image:
+      linear-gradient(rgb(var(--border) / 0.4) 1px, transparent 1px),
       linear-gradient(90deg, rgb(var(--border) / 0.4) 1px, transparent 1px);
     background-size: 48px 48px;
   }

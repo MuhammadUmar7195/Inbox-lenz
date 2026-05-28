@@ -1,10 +1,8 @@
-import { createHash } from "node:crypto";
 import type { EmailMessage } from "@inbox-lenz/shared";
+import { createHash } from "node:crypto";
 
 export function hashMessages(messages: EmailMessage[]): string {
-  const payload = messages
-    .map((m) => `${m.id}|${m.from}|${m.date}|${m.body}`)
-    .join("\n");
+  const payload = messages.map((m) => `${m.id}|${m.from}|${m.date}|${m.body}`).join("\n");
   return createHash("sha256").update(payload).digest("hex");
 }
 

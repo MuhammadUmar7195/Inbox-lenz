@@ -26,8 +26,10 @@ export function InsightPanel({
         <div className="flex items-center gap-2">
           <img src={logoUrl} alt="" className="h-8 w-8 rounded-lg shadow-sm" />
           <div>
-            <h2 className="text-base font-semibold text-brand-700 leading-tight">Inbox Lenz</h2>
-            <p className="text-[10px] text-gray-500 uppercase tracking-wider font-medium">
+            <h2 className="text-base font-semibold leading-tight text-brand-700">
+              Inbox Lenz
+            </h2>
+            <p className="text-[10px] font-medium uppercase tracking-wider text-gray-500">
               {cached ? "Cached" : "Live insight"}
               {loading ? " · Updating…" : ""}
             </p>
@@ -59,7 +61,7 @@ export function InsightPanel({
         </div>
       )}
 
-      <div className="max-h-[70vh] overflow-y-auto px-4 py-3 space-y-4">
+      <div className="max-h-[70vh] space-y-4 overflow-y-auto px-4 py-3">
         <section>
           <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-gray-500">
             Thread TLDR
@@ -132,7 +134,7 @@ export function InsightPanel({
             <h3 className="mb-2 text-xs font-semibold uppercase text-gray-500">
               Unresolved questions
             </h3>
-            <ul className="list-disc pl-5 text-gray-700 space-y-1">
+            <ul className="list-disc space-y-1 pl-5 text-gray-700">
               {insight.unresolvedQuestions.map((q, i) => (
                 <li key={i}>{q}</li>
               ))}

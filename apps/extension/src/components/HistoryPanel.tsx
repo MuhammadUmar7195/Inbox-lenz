@@ -25,9 +25,7 @@ export function HistoryPanel({ items, loading }: Props) {
           key={item.id}
           className="rounded-lg border border-gray-100 bg-gray-50 px-3 py-2"
         >
-          <p className="truncate text-xs font-medium text-gray-800">
-            {item.subject}
-          </p>
+          <p className="truncate text-xs font-medium text-gray-800">{item.subject}</p>
           <p className="mt-1 line-clamp-2 text-xs text-gray-600">{item.tldr}</p>
           <p className="mt-1 text-[10px] text-gray-400">
             {item.provider} · {new Date(item.createdAt).toLocaleString()}

@@ -1,20 +1,14 @@
-import { and, desc, eq, gte, lte, sql } from "drizzle-orm";
 import {
   FREE_WEEKLY_SUMMARY_LIMIT,
-  type EmailMessage,
   type HistoryEntry,
   type ProcessThreadRequest,
   type ProcessThreadResponse,
   type ThreadInsight,
   type UserProfile,
 } from "@inbox-lenz/shared";
+import { and, desc, eq, gte, lte, sql } from "drizzle-orm";
 import { db } from "../db/index.js";
-import {
-  emailThreads,
-  threadSummaries,
-  usageDaily,
-  users,
-} from "../db/schema.js";
+import { emailThreads, threadSummaries, usageDaily, users } from "../db/schema.js";
 import { generateThreadInsight } from "./ai.js";
 import { cacheGet, cacheSet } from "./cache.js";
 import { hashMessages } from "./email-parser.js";
@@ -49,10 +43,7 @@ export async function ensureUser(
     .limit(1);
   if (existing) return existing;
 
-  const [created] = await db
-    .insert(users)
-    .values({ clerkId, email })
-    .returning();
+  const [created] = await db.insert(users).values({ clerkId, email }).returning();
   return created;
 }
 
@@ -114,8 +105,7 @@ export async function processThread(
     return {
       insight: cachedInsight,
       cached: true,
-      summariesRemaining:
-        user.plan === "pro" ? null : summariesRemainingForFree(count),
+      summariesRemaining: user.plan === "pro" ? null : summariesRemainingForFree(count),
     };
   }
 
@@ -175,8 +165,7 @@ export async function processThread(
     return {
       insight,
       cached: true,
-      summariesRemaining:
-        user.plan === "pro" ? null : summariesRemainingForFree(count),
+      summariesRemaining: user.plan === "pro" ? null : summariesRemainingForFree(count),
     };
   }
 
@@ -187,11 +176,7 @@ export async function processThread(
     }
   }
 
-  const insight = await generateThreadInsight(
-    body.threadId,
-    body.subject,
-    body.messages,
-  );
+  const insight = await generateThreadInsight(body.threadId, body.subject, body.messages);
 
   await db.insert(threadSummaries).values({
     threadId: dbThread.id,
@@ -216,8 +201,7 @@ export async function processThread(
   return {
     insight,
     cached: false,
-    summariesRemaining:
-      user.plan === "pro" ? null : summariesRemainingForFree(count),
+    summariesRemaining: user.plan === "pro" ? null : summariesRemainingForFree(count),
   };
 }
 
@@ -238,10 +222,7 @@ function summaryRowToInsight(
   };
 }
 
-export async function getHistory(
-  userId: string,
-  limit = 20,
-): Promise<HistoryEntry[]> {
+export async function getHistory(userId: string, limit = 20): Promise<HistoryEntry[]> {
   const rows = await db
     .select({
       id: threadSummaries.id,

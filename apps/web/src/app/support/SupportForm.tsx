@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { useUser } from "@clerk/nextjs";
 import { SITE } from "@/lib/site";
+import { useUser } from "@clerk/nextjs";
+import { useState } from "react";
 
 const inputClass =
   "mt-1.5 w-full rounded-xl border border-subtle bg-surface px-4 py-2.5 text-sm transition focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:focus:border-brand-500 dark:focus:ring-brand-500/30";
@@ -38,7 +38,13 @@ export function SupportForm() {
         <label htmlFor="name" className="text-sm font-medium">
           Name
         </label>
-        <input id="name" required value={name} onChange={(e) => setName(e.target.value)} className={inputClass} />
+        <input
+          id="name"
+          required
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          className={inputClass}
+        />
       </div>
       <div>
         <label htmlFor="email" className="text-sm font-medium">

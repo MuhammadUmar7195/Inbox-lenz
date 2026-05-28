@@ -1,9 +1,9 @@
 "use client";
 
-import { useUser } from "@clerk/nextjs";
-import { useState } from "react";
-import Link from "next/link";
 import { PLANS } from "@/lib/site";
+import { useUser } from "@clerk/nextjs";
+import Link from "next/link";
+import { useState } from "react";
 
 const inputClass =
   "mt-1.5 w-full rounded-xl border border-subtle bg-gray-50 px-4 py-2.5 text-sm text-muted dark:bg-zinc-800/50";
@@ -47,16 +47,22 @@ export function CheckoutForm() {
         <p className="font-display font-semibold">{PLANS.pro.name} plan</p>
         <p className="mt-2 font-display text-3xl font-bold tracking-tight text-brand-700 dark:text-brand-300">
           {PLANS.pro.price}{" "}
-          <span className="text-base font-normal text-muted">{PLANS.pro.period}</span>
+          <span className="text-muted text-base font-normal">{PLANS.pro.period}</span>
         </p>
-        <p className="mt-2 text-sm text-muted">{PLANS.pro.summaries}</p>
+        <p className="text-muted mt-2 text-sm">{PLANS.pro.summaries}</p>
       </div>
 
       <div>
         <label htmlFor="checkout-email" className="text-sm font-medium">
           Email
         </label>
-        <input id="checkout-email" type="email" readOnly value={email} className={inputClass} />
+        <input
+          id="checkout-email"
+          type="email"
+          readOnly
+          value={email}
+          className={inputClass}
+        />
       </div>
 
       <div className="rounded-xl border border-dashed border-amber-300/80 bg-amber-50/80 px-4 py-3 text-xs leading-relaxed text-amber-900 dark:border-amber-700/50 dark:bg-amber-950/30 dark:text-amber-200">
@@ -65,7 +71,7 @@ export function CheckoutForm() {
       </div>
 
       <div>
-        <label className="text-sm font-medium text-muted">Card (demo)</label>
+        <label className="text-muted text-sm font-medium">Card (demo)</label>
         <input
           type="text"
           placeholder="4242 4242 4242 4242"
@@ -74,7 +80,11 @@ export function CheckoutForm() {
         />
       </div>
 
-      <button type="submit" disabled={loading} className="btn-primary w-full disabled:opacity-60">
+      <button
+        type="submit"
+        disabled={loading}
+        className="btn-primary w-full disabled:opacity-60"
+      >
         {loading ? "Processing…" : "Complete payment — $5"}
       </button>
     </form>

@@ -1,8 +1,8 @@
 "use client";
 
+import { clerkAppearance, clerkAppearanceDark } from "@/lib/clerk-appearance";
 import { useTheme } from "next-themes";
 import type { ReactNode } from "react";
-import { clerkAppearance, clerkAppearanceDark } from "@/lib/clerk-appearance";
 
 type Props = {
   children: ReactNode;

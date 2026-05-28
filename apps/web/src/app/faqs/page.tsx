@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
-import Link from "next/link";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { PageHeader } from "@/components/PageHeader";
 import { FAQ_ITEMS } from "@/lib/faqs";
+import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "FAQs",
@@ -19,9 +19,12 @@ export default function FaqsPage() {
       <div className="mt-12">
         <FaqAccordion items={FAQ_ITEMS} />
       </div>
-      <p className="mt-10 text-center text-sm text-muted">
+      <p className="text-muted mt-10 text-center text-sm">
         Need more help?{" "}
-        <Link href="/support" className="font-semibold text-brand-600 hover:underline dark:text-brand-400">
+        <Link
+          href="/support"
+          className="font-semibold text-brand-600 hover:underline dark:text-brand-400"
+        >
           Reach the Inbox Lenz team
         </Link>
         .

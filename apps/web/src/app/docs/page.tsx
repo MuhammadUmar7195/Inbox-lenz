@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
-import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { DOC_SECTIONS } from "@/lib/docs";
+import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Documentation",
@@ -21,7 +21,7 @@ export default function DocsPage() {
           <a
             key={section.id}
             href={`#${section.id}`}
-            className="rounded-full border border-subtle bg-surface px-4 py-1.5 text-sm font-medium text-brand-700 transition hover:border-brand-200 hover:bg-brand-50 dark:text-brand-300 dark:hover:border-brand-500/40 dark:hover:bg-brand-950/50"
+            className="border-subtle bg-surface rounded-full border px-4 py-1.5 text-sm font-medium text-brand-700 transition hover:border-brand-200 hover:bg-brand-50 dark:text-brand-300 dark:hover:border-brand-500/40 dark:hover:bg-brand-950/50"
           >
             {section.title}
           </a>
@@ -45,13 +45,19 @@ export default function DocsPage() {
         ))}
       </div>
 
-      <p className="mt-14 text-sm text-muted">
+      <p className="text-muted mt-14 text-sm">
         Still stuck?{" "}
-        <Link href="/support" className="font-semibold text-brand-600 hover:underline dark:text-brand-400">
+        <Link
+          href="/support"
+          className="font-semibold text-brand-600 hover:underline dark:text-brand-400"
+        >
           Contact support
         </Link>{" "}
         or read the{" "}
-        <Link href="/faqs" className="font-semibold text-brand-600 hover:underline dark:text-brand-400">
+        <Link
+          href="/faqs"
+          className="font-semibold text-brand-600 hover:underline dark:text-brand-400"
+        >
           FAQs
         </Link>
         .

@@ -33,13 +33,23 @@ export function FaqAccordion({ items }: Props) {
                 }`}
                 aria-hidden
               >
-                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                <svg
+                  className="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M19 9l-7 7-7-7"
+                  />
                 </svg>
               </span>
             </button>
             {isOpen && (
-              <div className="border-t border-subtle px-6 pb-5 pt-0 text-sm leading-relaxed text-muted">
+              <div className="border-subtle text-muted border-t px-6 pb-5 pt-0 text-sm leading-relaxed">
                 <p className="pt-4">{item.answer}</p>
               </div>
             )}

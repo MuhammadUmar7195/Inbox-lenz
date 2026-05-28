@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
+import type { Metadata } from "next";
 import { SupportForm } from "./SupportForm";
 
 export const metadata: Metadata = {

@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
-import { ClerkProvider } from "@clerk/nextjs";
-import { Toaster } from "sonner";
-import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { fontBody, fontDisplay } from "@/lib/fonts";
 import { SITE } from "@/lib/site";
+import { ClerkProvider } from "@clerk/nextjs";
+import type { Metadata } from "next";
+import { Toaster } from "sonner";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -31,7 +31,7 @@ export default function RootLayout({
         className={`${fontDisplay.variable} ${fontBody.variable}`}
         suppressHydrationWarning
       >
-        <body className="flex min-h-screen flex-col bg-page">
+        <body className="bg-page flex min-h-screen flex-col">
           <ThemeProvider>
             <Navbar />
             <main className="flex-1">{children}</main>

@@ -1,15 +1,15 @@
+import type { ActionItem, Contradiction } from "@inbox-lenz/shared";
 import {
+  index,
+  integer,
+  jsonb,
+  pgEnum,
   pgTable,
   text,
   timestamp,
-  uuid,
-  jsonb,
-  integer,
-  pgEnum,
   uniqueIndex,
-  index,
+  uuid,
 } from "drizzle-orm/pg-core";
-import type { ActionItem, Contradiction } from "@inbox-lenz/shared";
 
 export const planEnum = pgEnum("plan", ["free", "pro"]);
 export const providerEnum = pgEnum("provider", ["gmail", "outlook"]);
@@ -19,12 +19,8 @@ export const users = pgTable("users", {
   clerkId: text("clerk_id").notNull().unique(),
   email: text("email").notNull(),
   plan: planEnum("plan").notNull().default("free"),
-  createdAt: timestamp("created_at", { withTimezone: true })
-    .notNull()
-    .defaultNow(),
-  updatedAt: timestamp("updated_at", { withTimezone: true })
-    .notNull()
-    .defaultNow(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
 export const emailThreads = pgTable(
@@ -38,12 +34,8 @@ export const emailThreads = pgTable(
     subject: text("subject").notNull(),
     provider: providerEnum("provider").notNull(),
     messageCount: integer("message_count").notNull().default(0),
-    createdAt: timestamp("created_at", { withTimezone: true })
-      .notNull()
-      .defaultNow(),
-    updatedAt: timestamp("updated_at", { withTimezone: true })
-      .notNull()
-      .defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
     uniqueIndex("email_threads_user_external_idx").on(
@@ -54,32 +46,32 @@ export const emailThreads = pgTable(
   ],
 );
 
-export const threadSummaries = pgTable("thread_summaries", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  threadId: uuid("thread_id")
-    .notNull()
-    .references(() => emailThreads.id, { onDelete: "cascade" }),
-  tldr: text("tldr").notNull(),
-  owners: jsonb("owners").$type<string[]>().notNull().default([]),
-  deadlines: jsonb("deadlines").$type<string[]>().notNull().default([]),
-  actionItems: jsonb("action_items").$type<ActionItem[]>().notNull().default([]),
-  contradictions: jsonb("contradictions")
-    .$type<Contradiction[]>()
-    .notNull()
-    .default([]),
-  unresolvedQuestions: jsonb("unresolved_questions")
-    .$type<string[]>()
-    .notNull()
-    .default([]),
-  replyDrafts: jsonb("reply_drafts").$type<string[]>().notNull().default([]),
-  historicalContext: text("historical_context"),
-  rawMessagesHash: text("raw_messages_hash").notNull(),
-  createdAt: timestamp("created_at", { withTimezone: true })
-    .notNull()
-    .defaultNow(),
+export const threadSummaries = pgTable(
+  "thread_summaries",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    threadId: uuid("thread_id")
+      .notNull()
+      .references(() => emailThreads.id, { onDelete: "cascade" }),
+    tldr: text("tldr").notNull(),
+    owners: jsonb("owners").$type<string[]>().notNull().default([]),
+    deadlines: jsonb("deadlines").$type<string[]>().notNull().default([]),
+    actionItems: jsonb("action_items").$type<ActionItem[]>().notNull().default([]),
+    contradictions: jsonb("contradictions")
+      .$type<Contradiction[]>()
+      .notNull()
+      .default([]),
+    unresolvedQuestions: jsonb("unresolved_questions")
+      .$type<string[]>()
+      .notNull()
+      .default([]),
+    replyDrafts: jsonb("reply_drafts").$type<string[]>().notNull().default([]),
+    historicalContext: text("historical_context"),
+    rawMessagesHash: text("raw_messages_hash").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("thread_summaries_thread_id_idx").on(t.threadId)],
-  );
+);
 
 export const usageDaily = pgTable(
   "usage_daily",

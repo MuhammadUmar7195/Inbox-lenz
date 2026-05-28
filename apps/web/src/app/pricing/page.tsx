@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { PricingCards } from "@/components/PricingCards";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Pricing",

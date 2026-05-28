@@ -19,7 +19,7 @@ export function PageHeader({ label, title, description, centered }: Props) {
         {title}
       </h1>
       {description && (
-        <p className="mt-4 text-lg leading-relaxed text-muted">{description}</p>
+        <p className="text-muted mt-4 text-lg leading-relaxed">{description}</p>
       )}
     </div>
   );

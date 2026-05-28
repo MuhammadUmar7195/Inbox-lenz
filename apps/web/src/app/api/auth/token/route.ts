@@ -15,9 +15,6 @@ export async function GET() {
     return NextResponse.json({ token });
   } catch (error) {
     console.error("Error generating extension token:", error);
-    return NextResponse.json(
-      { error: "Internal Server Error" },
-      { status: 500 },
-    );
+    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }
 }

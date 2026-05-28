@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
-import { auth } from "@clerk/nextjs/server";
-import { redirect } from "next/navigation";
 import { PageHeader } from "@/components/PageHeader";
+import { auth } from "@clerk/nextjs/server";
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { ConnectExtensionClient } from "./ConnectExtensionClient";
 
 export const metadata: Metadata = {

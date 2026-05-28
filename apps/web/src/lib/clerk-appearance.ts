@@ -12,8 +12,7 @@ export const clerkAppearance = {
   elements: {
     card: "shadow-card border border-gray-200",
     headerTitle: "font-display font-bold tracking-tight",
-    formButtonPrimary:
-      "bg-brand-600 hover:bg-brand-500 shadow-md shadow-brand-600/20",
+    formButtonPrimary: "bg-brand-600 hover:bg-brand-500 shadow-md shadow-brand-600/20",
   },
 };
 

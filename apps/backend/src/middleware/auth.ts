@@ -1,8 +1,8 @@
 import { clerkMiddleware, getAuth } from "@clerk/express";
-import type { Request, Response, NextFunction } from "express";
+import type { NextFunction, Request, Response } from "express";
 import { config } from "../config.js";
-import { ensureUser } from "../services/thread-service.js";
 import type { users } from "../db/schema.js";
+import { ensureUser } from "../services/thread-service.js";
 
 export type AuthedRequest = Request & {
   inboxUser?: typeof users.$inferSelect;
@@ -32,8 +32,7 @@ export async function requireAuth(
   }
 
   const email =
-    (auth.sessionClaims?.email as string | undefined) ??
-    `${auth.userId}@clerk.user`;
+    (auth.sessionClaims?.email as string | undefined) ?? `${auth.userId}@clerk.user`;
 
   req.inboxUser = await ensureUser(auth.userId, email);
   next();

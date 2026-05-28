@@ -90,13 +90,13 @@ Load unpacked extension from `apps/extension/build/chrome-mv3-dev` (dev) or `app
 
 ## API endpoints
 
-| Method | Path | Description |
-|--------|------|-------------|
-| GET | `/api/health` | Health check |
-| GET | `/api/me` | User profile & usage |
-| POST | `/api/threads/process` | Parse + summarize thread |
-| GET | `/api/history` | Past summaries |
-| DELETE | `/api/me/data` | Delete user data (privacy) |
+| Method | Path                   | Description                |
+| ------ | ---------------------- | -------------------------- |
+| GET    | `/api/health`          | Health check               |
+| GET    | `/api/me`              | User profile & usage       |
+| POST   | `/api/threads/process` | Parse + summarize thread   |
+| GET    | `/api/history`         | Past summaries             |
+| DELETE | `/api/me/data`         | Delete user data (privacy) |
 
 ## Auth (production)
 
@@ -104,14 +104,14 @@ Set `CLERK_SECRET_KEY` on the backend and Clerk keys on `apps/web`. Disable `DEV
 
 ## Tech stack
 
-| Layer | Choice |
-|-------|--------|
-| Website | Next.js 15, Clerk, Tailwind |
+| Layer     | Choice                              |
+| --------- | ----------------------------------- |
+| Website   | Next.js 15, Clerk, Tailwind         |
 | Extension | Plasmo, React, TypeScript, Tailwind |
-| Backend | Express 5, Node.js |
-| Database | PostgreSQL + Drizzle ORM |
-| Cache | Redis (optional) |
-| AI | OpenAI GPT-4o-mini |
+| Backend   | Express 5, Node.js                  |
+| Database  | PostgreSQL + Drizzle ORM            |
+| Cache     | Redis (optional)                    |
+| AI        | OpenAI GPT-4o-mini                  |
 
 ## Privacy
 
