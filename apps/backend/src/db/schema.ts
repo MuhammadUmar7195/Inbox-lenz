@@ -7,6 +7,7 @@ import {
   integer,
   pgEnum,
   uniqueIndex,
+  index,
 } from "drizzle-orm/pg-core";
 import type { ActionItem, Contradiction } from "@inbox-lenz/shared";
 
@@ -76,7 +77,9 @@ export const threadSummaries = pgTable("thread_summaries", {
   createdAt: timestamp("created_at", { withTimezone: true })
     .notNull()
     .defaultNow(),
-});
+  },
+  (t) => [index("thread_summaries_thread_id_idx").on(t.threadId)],
+  );
 
 export const usageDaily = pgTable(
   "usage_daily",
