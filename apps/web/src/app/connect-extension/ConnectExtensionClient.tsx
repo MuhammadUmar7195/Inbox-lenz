@@ -43,6 +43,15 @@ export function ConnectExtensionClient({ extensionId: initialExtensionId }: Prop
     };
   }, [detectedId]);
 
+  useEffect(() => {
+    if (status === "ok") {
+      const timer = setTimeout(() => {
+        window.location.href = "https://mail.google.com/mail/u/0/#inbox";
+      }, 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [status]);
+
   const connect = useCallback(async () => {
     setStatus("sending");
     setError(null);
@@ -121,10 +130,14 @@ export function ConnectExtensionClient({ extensionId: initialExtensionId }: Prop
         <button
           type="button"
           onClick={() => void connect()}
-          disabled={status === "sending"}
+          disabled={status === "sending" || status === "ok"}
           className="btn-primary w-full disabled:opacity-60"
         >
-          {status === "sending" ? "Connecting…" : "Connect extension now"}
+          {status === "sending"
+            ? "Connecting…"
+            : status === "ok"
+              ? "Extension Connected"
+              : "Connect extension now"}
         </button>
 
         {!detectedId && status === "idle" && (
