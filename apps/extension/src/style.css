@@ -29,4 +29,16 @@
   .font-heading {
     @apply font-bold tracking-tight text-black;
   }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    @apply w-1.5;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-brand-200 hover:bg-brand-300;
+  }
 }

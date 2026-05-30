@@ -70,7 +70,7 @@ export function InsightPanel({
         </div>
       )}
 
-      <div className="max-h-[70vh] space-y-4 overflow-y-auto px-4 py-3">
+      <div className="custom-scrollbar max-h-[70vh] space-y-4 overflow-y-auto px-4 py-3">
         <section>
           <h3 className="mb-1 text-[11px] font-bold uppercase tracking-wider text-black">
             Thread TLDR

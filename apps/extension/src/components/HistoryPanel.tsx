@@ -27,11 +27,11 @@ export function HistoryPanel({ items, loading }: Props) {
   }
 
   return (
-    <div className="flex max-h-[300px] flex-col gap-2 overflow-y-auto py-2 pr-1">
+    <div className="custom-scrollbar flex flex-1 flex-col gap-2 overflow-y-auto py-2 pr-1">
       {items.map((item) => (
         <div
           key={item.id}
-          className="hover:border-brand-200 group cursor-default rounded-xl border border-gray-100 bg-white p-3 shadow-sm transition hover:bg-brand-50/30"
+          className="group cursor-default rounded-xl border border-gray-100 bg-white p-3 shadow-sm transition hover:border-brand-200 hover:bg-brand-50/30"
         >
           <div className="flex items-start justify-between gap-2">
             <h4 className="line-clamp-1 flex-1 text-xs font-bold tracking-tight text-black">
