@@ -2,6 +2,7 @@ import type {
   ActionItem,
   Contradiction,
   EmailMessage,
+  ReplyDraft,
   ThreadInsight,
 } from "@inbox-lenz/shared";
 import OpenAI from "openai";
@@ -11,6 +12,7 @@ import {
   detectDuplicateQuestions,
   formatThreadForPrompt,
 } from "./email-parser.js";
+import { REPLY_ENGINE_MASTER_PROMPT } from "./prompts.js";
 
 const groq = config.groqApiKey
   ? new OpenAI({
@@ -28,7 +30,6 @@ const INSIGHT_SCHEMA = `{
   "deadlines": ["string"],
   "contradictions": [{"summary": "string", "messages": ["string"]}],
   "unresolvedQuestions": ["string"],
-  "replyDrafts": ["string - 1-3 reply options"],
   "historicalContext": "string|null - related themes from this thread only"
 }`;
 
@@ -54,14 +55,82 @@ function mockInsight(
     contradictions: [],
     unresolvedQuestions: duplicateQuestions.slice(0, 3),
     replyDrafts: [
-      "Thanks for the update. I'll review and get back to you shortly.",
-      "Acknowledged — aligning on next steps and will follow up by EOD.",
+      {
+        text: "Thanks for the update. I'll review and get back to you shortly.",
+        label: "Concise",
+        isBest: true,
+      },
+      {
+        text: "Acknowledged — aligning on next steps and will follow up by EOD.",
+        label: "Professional",
+        isBest: false,
+      },
+      {
+        text: "I appreciate the update! I'm looking into this now and will follow up soon.",
+        label: "Friendly",
+        isBest: false,
+      },
     ],
     historicalContext:
       messages.length > 3
         ? "Multi-message thread; earlier messages establish ongoing discussion context."
         : null,
   };
+}
+
+async function generateReplies(
+  subject: string,
+  messages: EmailMessage[],
+  tldr: string,
+  actionItems: ActionItem[],
+): Promise<ReplyDraft[]> {
+  if (!groq) return [];
+
+  const threadText = messages
+    .map(
+      (m, i) =>
+        `--- Message ${i + 1} ---
+From: ${m.from}${m.isFromUser ? " (YOU)" : ""}
+Date: ${m.date}
+Subject: ${m.subject}
+
+${m.body}`,
+    )
+    .join("\n\n");
+
+  const actionItemsText = actionItems
+    .map((ai) => `- ${ai.description} (${ai.owner ?? "anyone"})`)
+    .join("\n");
+
+  try {
+    const res = await groq.chat.completions.create({
+      model: model,
+      temperature: 0.7,
+      response_format: { type: "json_object" },
+      messages: [
+        { role: "system", content: REPLY_ENGINE_MASTER_PROMPT },
+        {
+          role: "user",
+          content: `You are the user in this email thread. Generate 3 smart replies from YOUR side to the latest messages from others.
+
+Subject: ${subject}
+Thread TLDR: ${tldr}
+Identified Action Items:
+${actionItemsText}
+
+Thread History:
+${threadText}`,
+        },
+      ],
+    });
+
+    const raw = res.choices[0]?.message?.content ?? '{"replies": []}';
+    const parsed = JSON.parse(raw);
+    return (parsed.replies || []).slice(0, 3);
+  } catch (error) {
+    console.error("Error generating replies:", error);
+    return [];
+  }
 }
 
 export async function generateThreadInsight(
@@ -125,17 +194,22 @@ export async function generateThreadInsight(
     mergeRes.choices[0]?.message?.content ?? "{}",
   ) as Partial<ThreadInsight>;
 
+  const tldr = merged.tldr ?? "Unable to summarize thread.";
+  const actionItems = (merged.actionItems ?? []) as ActionItem[];
+
+  const replies = await generateReplies(subject, messages, tldr, actionItems);
+
   return {
     threadId,
-    tldr: merged.tldr ?? "Unable to summarize thread.",
-    actionItems: (merged.actionItems ?? []) as ActionItem[],
+    tldr,
+    actionItems,
     owners: merged.owners ?? [],
     deadlines: merged.deadlines ?? [],
     contradictions: (merged.contradictions ?? []) as Contradiction[],
     unresolvedQuestions: [
       ...new Set([...(merged.unresolvedQuestions ?? []), ...duplicateQuestions]),
     ],
-    replyDrafts: merged.replyDrafts ?? [],
+    replyDrafts: replies,
     historicalContext: merged.historicalContext ?? null,
   };
 }

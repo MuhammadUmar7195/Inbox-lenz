@@ -86,6 +86,7 @@ function InboxLenzWidget() {
     const parsed = parseThread();
     if (!parsed) {
       setError("Could not parse this email thread. Open a conversation first.");
+      setOpen(true);
       return;
     }
 

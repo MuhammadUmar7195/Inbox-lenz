@@ -175,11 +175,21 @@ export function InsightPanel({
                   key={i}
                   className="rounded-lg border border-brand-100 bg-white p-3 shadow-sm"
                 >
-                  <p className="mb-2 leading-relaxed text-gray-800">{draft}</p>
+                  <div className="mb-2 flex items-center justify-between">
+                    <span className="rounded bg-brand-50 px-1.5 py-0.5 text-[10px] font-bold uppercase text-brand-700">
+                      {draft.label}
+                    </span>
+                    {draft.isBest && (
+                      <span className="flex items-center gap-0.5 text-[10px] font-bold text-amber-600">
+                        Recommended
+                      </span>
+                    )}
+                  </div>
+                  <p className="mb-2 leading-relaxed text-gray-800">{draft.text}</p>
                   <button
                     type="button"
-                    onClick={() => handleCopy(draft, i)}
-                    className="flex items-center gap-1 text-xs font-semibold text-brand-600 hover:text-brand-700 transition-colors"
+                    onClick={() => handleCopy(draft.text, i)}
+                    className="flex items-center gap-1 text-xs font-semibold text-brand-600 transition-colors hover:text-brand-700"
                   >
                     {copiedIndex === i ? (
                       <>

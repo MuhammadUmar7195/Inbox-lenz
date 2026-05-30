@@ -20,6 +20,12 @@ export type Contradiction = {
   messages: string[];
 };
 
+export type ReplyDraft = {
+  text: string;
+  label: string;
+  isBest: boolean;
+};
+
 export type ThreadInsight = {
   threadId: string;
   tldr: string;
@@ -28,7 +34,7 @@ export type ThreadInsight = {
   deadlines: string[];
   contradictions: Contradiction[];
   unresolvedQuestions: string[];
-  replyDrafts: string[];
+  replyDrafts: ReplyDraft[];
   historicalContext: string | null;
 };
 

@@ -1,4 +1,4 @@
-import type { ActionItem, Contradiction } from "@inbox-lenz/shared";
+import type { ActionItem, Contradiction, ReplyDraft } from "@inbox-lenz/shared";
 import {
   index,
   integer,
@@ -65,7 +65,7 @@ export const threadSummaries = pgTable(
       .$type<string[]>()
       .notNull()
       .default([]),
-    replyDrafts: jsonb("reply_drafts").$type<string[]>().notNull().default([]),
+    replyDrafts: jsonb("reply_drafts").$type<ReplyDraft[]>().notNull().default([]),
     historicalContext: text("historical_context"),
     rawMessagesHash: text("raw_messages_hash").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
