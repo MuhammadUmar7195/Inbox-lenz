@@ -101,6 +101,7 @@ export function ConnectExtensionClient({ extensionId: initialExtensionId }: Prop
               return;
             }
             if (response?.ok) {
+              localStorage.setItem("inbox-lenz-extension-id", extId);
               resolve();
             } else {
               reject(new Error(response?.error ?? "Extension did not accept token"));

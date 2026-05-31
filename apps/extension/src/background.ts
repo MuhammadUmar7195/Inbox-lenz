@@ -54,10 +54,14 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     refreshAuthToken().then((token) => sendResponse({ ok: !!token, token }));
     return true;
   }
+  if (message?.type === "INBOX_LENZ_CLEAR_AUTH") {
+    setAuthToken(null).then(() => sendResponse({ ok: true }));
+    return true;
+  }
 });
 
 chrome.runtime.onMessageExternal.addListener(
-  (message: SetAuthMessage, _sender, sendResponse) => {
+  (message: { type: string; token?: string }, _sender, sendResponse) => {
     if (message?.type === "INBOX_LENZ_SET_AUTH" && typeof message.token === "string") {
       void setAuthToken(message.token).then(
         () => sendResponse({ ok: true }),
@@ -65,6 +69,17 @@ chrome.runtime.onMessageExternal.addListener(
           sendResponse({
             ok: false,
             error: err instanceof Error ? err.message : "Failed to save token",
+          }),
+      );
+      return true;
+    }
+    if (message?.type === "INBOX_LENZ_CLEAR_AUTH") {
+      void setAuthToken(null).then(
+        () => sendResponse({ ok: true }),
+        (err: unknown) =>
+          sendResponse({
+            ok: false,
+            error: err instanceof Error ? err.message : "Failed to clear token",
           }),
       );
       return true;

@@ -1,3 +1,4 @@
+import { ExtensionSync } from "@/components/ExtensionSync";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -33,6 +34,7 @@ export default function RootLayout({
       >
         <body className="bg-page flex min-h-screen flex-col">
           <ThemeProvider>
+            <ExtensionSync />
             <Navbar />
             <main className="flex-1">{children}</main>
             <Footer />
