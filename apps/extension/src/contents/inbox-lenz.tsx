@@ -16,9 +16,10 @@ export const config: PlasmoCSConfig = {
     "https://outlook.live.com/*",
     "https://outlook.office.com/*",
     "https://outlook.office365.com/*",
-    "http://localhost:3000/connect-extension*",
-    "https://inboxlenz.app/connect-extension*",
-    "https://www.inboxlenz.app/connect-extension*",
+    "http://localhost:3000/*",
+    "https://inboxlenz.app/*",
+    "https://www.inboxlenz.app/*",
+    "https://*.inboxlenz.app/*",
   ],
   run_at: "document_idle",
 };
@@ -45,9 +46,31 @@ function parseThread() {
 function InboxLenzWidget() {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [isOnConnectPage, setIsOnConnectPage] = useState(false);
 
   useEffect(() => {
-    if (window.location.pathname.includes("/connect-extension")) {
+    const checkPath = () => {
+      setIsOnConnectPage(window.location.pathname.includes("/connect-extension"));
+    };
+
+    checkPath();
+
+    const observer = new MutationObserver(() => checkPath());
+    const titleEl = document.querySelector("title");
+    if (titleEl) {
+      observer.observe(titleEl, { childList: true });
+    }
+
+    const interval = setInterval(checkPath, 1000);
+
+    return () => {
+      observer.disconnect();
+      clearInterval(interval);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isOnConnectPage) {
       console.log("On connection page, initiating auto-identification...");
 
       const announce = () => {
@@ -76,7 +99,7 @@ function InboxLenzWidget() {
         window.removeEventListener("message", handleMessage);
       };
     }
-  }, []);
+  }, [isOnConnectPage]);
 
   const [error, setError] = useState<string | null>(null);
   const [insight, setInsight] = useState<ThreadInsight | null>(null);

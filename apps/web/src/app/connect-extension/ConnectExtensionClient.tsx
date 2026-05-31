@@ -18,6 +18,12 @@ export function ConnectExtensionClient({ extensionId: initialExtensionId }: Prop
   const effectiveExtensionId = initialExtensionId || detectedId || "";
 
   useEffect(() => {
+    if (initialExtensionId) {
+      setDetectedId(initialExtensionId);
+    }
+  }, [initialExtensionId]);
+
+  useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
       if (event.data?.type === "INBOX_LENZ_EXTENSION_READY" && event.data?.extensionId) {
         console.log("Extension detected:", event.data.extensionId);
