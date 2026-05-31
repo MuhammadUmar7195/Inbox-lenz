@@ -2,10 +2,13 @@ import cors from "cors";
 import express from "express";
 import { config } from "./config.js";
 import { clerk } from "./middleware/auth.js";
+import { globalLimiter } from "./middleware/rate-limiter.js";
 import { apiRouter } from "./routes/api.js";
 
 const app = express();
 
+app.set("trust proxy", 1);
+app.use(globalLimiter);
 app.use(
   cors({
     origin: config.corsOrigin === "*" ? true : config.corsOrigin.split(","),

@@ -2,6 +2,7 @@ import { Router } from "express";
 import { z } from "zod";
 import type { AuthedRequest } from "../middleware/auth.js";
 import { requireAuth } from "../middleware/auth.js";
+import { processLimiter } from "../middleware/rate-limiter.js";
 import {
   deleteUserData,
   getHistory,
@@ -37,27 +38,32 @@ apiRouter.get("/me", requireAuth, async (req: AuthedRequest, res) => {
   res.json(profile);
 });
 
-apiRouter.post("/threads/process", requireAuth, async (req: AuthedRequest, res) => {
-  const parsed = processSchema.safeParse(req.body);
-  if (!parsed.success) {
-    res.status(400).json({ error: "Invalid request", details: parsed.error.flatten() });
-    return;
-  }
-
-  try {
-    const result = await processThread(req.inboxUser!, parsed.data);
-    res.json(result);
-  } catch (e) {
-    if (e instanceof Error && e.message === "WEEKLY_LIMIT_REACHED") {
-      res.status(429).json({
-        error: "Weekly summary limit reached",
-        message: "Upgrade to Pro for unlimited summaries.",
-      });
+apiRouter.post(
+  "/threads/process",
+  requireAuth,
+  processLimiter,
+  async (req: AuthedRequest, res) => {
+    const parsed = processSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: "Invalid request", details: parsed.error.flatten() });
       return;
     }
-    throw e;
-  }
-});
+
+    try {
+      const result = await processThread(req.inboxUser!, parsed.data);
+      res.json(result);
+    } catch (e) {
+      if (e instanceof Error && e.message === "WEEKLY_LIMIT_REACHED") {
+        res.status(429).json({
+          error: "Weekly summary limit reached",
+          message: "Upgrade to Pro for unlimited summaries.",
+        });
+        return;
+      }
+      throw e;
+    }
+  },
+);
 
 apiRouter.get("/history", requireAuth, async (req: AuthedRequest, res) => {
   const limit = Math.min(Number(req.query.limit) || 20, 50);
