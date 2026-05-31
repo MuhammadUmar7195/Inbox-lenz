@@ -7,7 +7,7 @@ import { InsightPanel } from "~components/InsightPanel";
 import { processThread as apiProcessThread } from "~services/api";
 import { parseGmailThread } from "~services/gmail-parser";
 import { parseOutlookThread } from "~services/outlook-parser";
-import { getLocalInsight, setLocalInsight } from "~services/storage";
+import { getAuthToken, getLocalInsight, setLocalInsight } from "~services/storage";
 import { webPath } from "../lib/web";
 
 export const config: PlasmoCSConfig = {
@@ -105,6 +105,14 @@ function InboxLenzWidget() {
     setError(null);
 
     try {
+      const token = await getAuthToken();
+      if (!token) {
+        setError(`Please sign in to use Inbox Lenz.`);
+        setOpen(true);
+        setLoading(false);
+        return;
+      }
+
       const res = await apiProcessThread({
         threadId: parsed.threadId,
         subject: parsed.subject,
@@ -117,9 +125,18 @@ function InboxLenzWidget() {
       setOpen(true);
     } catch (e) {
       const msg = e instanceof Error ? e.message : "Failed to summarize";
+      const isAuthError =
+        msg.includes("401") || msg.toLowerCase().includes("unauthorized");
       const limitReached =
         msg.toLowerCase().includes("limit") || msg.toLowerCase().includes("upgrade");
-      setError(limitReached ? `${msg} Upgrade at ${webPath("/checkout")}` : msg);
+
+      if (isAuthError) {
+        setError("Your session has expired. Please sign in again to use Inbox Lenz.");
+      } else if (limitReached) {
+        setError(`${msg} Upgrade at ${webPath("/checkout")}`);
+      } else {
+        setError(msg);
+      }
       setOpen(true);
     } finally {
       setLoading(false);

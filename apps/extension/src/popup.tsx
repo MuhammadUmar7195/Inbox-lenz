@@ -160,7 +160,17 @@ function IndexPopup() {
       </div>
 
       <footer className="mt-4 flex-none border-t border-gray-100 pt-3 text-[10px] font-medium text-gray-400">
-        Auth at {webUrl.replace(/^https?:\/\//, "")} · Install → Sign in → Summarize
+        <div className="flex items-center justify-between">
+          <span>Auth at {webUrl.replace(/^https?:\/\//, "")}</span>
+          {hasToken && (
+            <button
+              onClick={() => openWeb("/")}
+              className="font-bold text-brand-600 hover:underline"
+            >
+              Sign out from website
+            </button>
+          )}
+        </div>
       </footer>
     </div>
   );
