@@ -8,6 +8,7 @@ export const config = {
   redisUrl: process.env.REDIS_URL ?? "redis://localhost:6379",
   clerkSecretKey: process.env.CLERK_SECRET_KEY ?? "",
   clerkPublishableKey: process.env.CLERK_PUBLISHABLE_KEY ?? "",
+  clerkWebhookSecret: process.env.CLERK_WEBHOOK_SECRET ?? "",
   corsOrigin: process.env.CORS_ORIGIN ?? "*",
   groqApiKey: process.env.GROQ_API_KEY ?? "",
   groqModel: process.env.GROQ_MODEL ?? "llama-3.3-70b-versatile",

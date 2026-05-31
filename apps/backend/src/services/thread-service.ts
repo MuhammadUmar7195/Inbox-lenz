@@ -251,3 +251,26 @@ export async function getHistory(userId: string, limit = 20): Promise<HistoryEnt
 export async function deleteUserData(userId: string): Promise<void> {
   await db.delete(users).where(eq(users.id, userId));
 }
+
+export async function deleteUserByClerkId(clerkId: string): Promise<void> {
+  await db.delete(users).where(eq(users.clerkId, clerkId));
+}
+
+export async function cleanupOldSummaries(days = 30): Promise<number> {
+  const threshold = new Date();
+  threshold.setDate(threshold.getDate() - days);
+
+  const oldSummaries = await db
+    .select({ id: threadSummaries.id })
+    .from(threadSummaries)
+    .innerJoin(emailThreads, eq(threadSummaries.threadId, emailThreads.id))
+    .innerJoin(users, eq(emailThreads.userId, users.id))
+    .where(and(eq(users.plan, "free"), lte(threadSummaries.createdAt, threshold)));
+
+  if (oldSummaries.length === 0) return 0;
+
+  const ids = oldSummaries.map((s) => s.id);
+  await db.delete(threadSummaries).where(sql`${threadSummaries.id} IN ${ids}`);
+
+  return ids.length;
+}

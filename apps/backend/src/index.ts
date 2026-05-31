@@ -4,6 +4,7 @@ import { config } from "./config.js";
 import { clerk } from "./middleware/auth.js";
 import { globalLimiter } from "./middleware/rate-limiter.js";
 import { apiRouter } from "./routes/api.js";
+import { webhooksRouter } from "./routes/webhooks.js";
 
 const app = express();
 
@@ -15,6 +16,9 @@ app.use(
     credentials: true,
   }),
 );
+
+app.use("/webhooks", express.json(), webhooksRouter);
+
 app.use(express.json({ limit: "2mb" }));
 app.use(clerk);
 app.use("/api", apiRouter);
