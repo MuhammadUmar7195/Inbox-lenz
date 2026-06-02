@@ -113,8 +113,9 @@ function IndexPopup() {
                 <p className="text-xs font-medium text-gray-600">{profile.email}</p>
                 <p className="mt-0.5 text-xs font-bold text-brand-700">
                   Plan: {profile.plan}
-                  {profile.plan === "free" &&
-                    ` · ${profile.summariesThisWeek}/${profile.summariesLimit} summaries this week`}
+                  {profile.plan === "free"
+                    ? ` · ${profile.summariesThisWeek}/${profile.summariesLimit} summaries this week`
+                    : " · unlimited summaries"}
                 </p>
                 {profile.plan === "free" && (
                   <button

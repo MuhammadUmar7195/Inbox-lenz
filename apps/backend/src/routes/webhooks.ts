@@ -75,7 +75,7 @@ webhooksRouter.post("/clerk", async (req, res) => {
 });
 
 // Lemon Squeezy Webhook
-webhooksRouter.post("/lemonsqueezy", async (req: any, res) => {
+webhooksRouter.post("/lemon-squeezy", async (req: any, res) => {
   const secret = config.lemonSqueezyWebhookSecret;
   const signature = req.get("X-Signature") || "";
 
