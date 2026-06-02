@@ -19,12 +19,6 @@ export async function requireAuth(
   res: Response,
   next: NextFunction,
 ): Promise<void> {
-  if (config.devBypassAuth) {
-    req.inboxUser = await ensureUser(config.devUserId, config.devUserEmail);
-    next();
-    return;
-  }
-
   const auth = getAuth(req);
   if (!auth?.userId) {
     res.status(401).json({ error: "Unauthorized" });

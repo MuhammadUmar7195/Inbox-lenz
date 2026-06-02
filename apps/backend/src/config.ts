@@ -17,7 +17,4 @@ export const config = {
   webUrl: process.env.WEB_URL ?? "http://localhost:3000",
   groqApiKey: process.env.GROQ_API_KEY ?? "",
   groqModel: process.env.GROQ_MODEL ?? "llama-3.3-70b-versatile",
-  devBypassAuth: process.env.DEV_BYPASS_AUTH === "true",
-  devUserId: process.env.DEV_USER_ID ?? "dev-user-001",
-  devUserEmail: process.env.DEV_USER_EMAIL ?? "dev@inboxlenz.local",
 };
