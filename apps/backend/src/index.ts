@@ -17,7 +17,15 @@ app.use(
   }),
 );
 
-app.use("/webhooks", express.json(), webhooksRouter);
+app.use(
+  "/webhooks",
+  express.json({
+    verify: (req: any, _res, buf) => {
+      req.rawBody = buf;
+    },
+  }),
+  webhooksRouter,
+);
 
 app.use(express.json({ limit: "2mb" }));
 app.use(clerk);

@@ -256,6 +256,23 @@ export async function deleteUserByClerkId(clerkId: string): Promise<void> {
   await db.delete(users).where(eq(users.clerkId, clerkId));
 }
 
+export async function updateUserPlan(
+  clerkId: string,
+  plan: "free" | "pro",
+  customerId?: string,
+  subscriptionId?: string,
+): Promise<void> {
+  await db
+    .update(users)
+    .set({
+      plan,
+      lemonSqueezyCustomerId: customerId,
+      lemonSqueezySubscriptionId: subscriptionId,
+      updatedAt: new Date(),
+    })
+    .where(eq(users.clerkId, clerkId));
+}
+
 export async function cleanupOldSummaries(days = 30): Promise<number> {
   const threshold = new Date();
   threshold.setDate(threshold.getDate() - days);

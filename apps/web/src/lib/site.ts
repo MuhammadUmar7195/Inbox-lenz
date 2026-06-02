@@ -24,6 +24,7 @@ export const PLANS = {
     name: "Pro",
     price: "$5",
     period: "/ month",
+    lemonSqueezyVariantId: process.env.NEXT_PUBLIC_LS_VARIANT_ID ?? "",
     summaries: "Unlimited summaries",
     features: [
       "Everything in Free",

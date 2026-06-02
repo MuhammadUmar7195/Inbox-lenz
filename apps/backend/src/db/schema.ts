@@ -19,6 +19,8 @@ export const users = pgTable("users", {
   clerkId: text("clerk_id").notNull().unique(),
   email: text("email").notNull(),
   plan: planEnum("plan").notNull().default("free"),
+  lemonSqueezyCustomerId: text("ls_customer_id"),
+  lemonSqueezySubscriptionId: text("ls_subscription_id"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });

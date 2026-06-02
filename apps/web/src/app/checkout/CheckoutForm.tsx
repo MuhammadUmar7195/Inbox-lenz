@@ -1,45 +1,57 @@
 "use client";
 
 import { PLANS } from "@/lib/site";
-import { useUser } from "@clerk/nextjs";
-import Link from "next/link";
+import { useAuth, useUser } from "@clerk/nextjs";
 import { useState } from "react";
+import { toast } from "sonner";
 
-const inputClass =
-  "mt-1.5 w-full rounded-xl border border-subtle bg-gray-50 px-4 py-2.5 text-sm text-muted dark:bg-zinc-800/50";
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
 
 export function CheckoutForm() {
   const { user } = useUser();
+  const { getToken } = useAuth();
   const email = user?.primaryEmailAddress?.emailAddress ?? "";
   const [loading, setLoading] = useState(false);
-  const [done, setDone] = useState(false);
 
   const handlePay = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 1200));
-    setLoading(false);
-    setDone(true);
-  };
 
-  if (done) {
-    return (
-      <div className="card mt-10 border-green-200 bg-green-50/80 p-8 dark:border-green-900 dark:bg-green-950/40">
-        <h2 className="font-display text-lg font-semibold text-green-900 dark:text-green-200">
-          Payment successful (demo)
-        </h2>
-        <p className="mt-3 text-sm text-green-800 dark:text-green-300/90">
-          Pro is activated for <strong>{email}</strong>. Enjoy unlimited summaries.
-        </p>
-        <Link
-          href="/"
-          className="mt-6 inline-flex text-sm font-semibold text-brand-600 hover:underline dark:text-brand-400"
-        >
-          Return to home →
-        </Link>
-      </div>
-    );
-  }
+    try {
+      const token = await getToken();
+      const variantId = PLANS.pro.lemonSqueezyVariantId;
+
+      if (!variantId) {
+        throw new Error("Lemon Squeezy Variant ID not configured");
+      }
+
+      const res = await fetch(`${API_URL}/api/checkout`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ variantId }),
+      });
+
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || "Failed to create checkout");
+      }
+
+      const { url } = await res.json();
+      if (url) {
+        window.location.href = url;
+      } else {
+        throw new Error("No checkout URL returned");
+      }
+    } catch (e) {
+      console.error(e);
+      toast.error(e instanceof Error ? e.message : "Payment initialization failed");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <form onSubmit={(e) => void handlePay(e)} className="card mt-10 space-y-6 p-8">
@@ -61,23 +73,13 @@ export function CheckoutForm() {
           type="email"
           readOnly
           value={email}
-          className={inputClass}
+          className="border-subtle text-muted mt-1.5 w-full rounded-xl border bg-gray-50 px-4 py-2.5 text-sm dark:bg-zinc-800/50"
         />
       </div>
 
-      <div className="rounded-xl border border-dashed border-amber-300/80 bg-amber-50/80 px-4 py-3 text-xs leading-relaxed text-amber-900 dark:border-amber-700/50 dark:bg-amber-950/30 dark:text-amber-200">
-        Dummy checkout — no card is charged. Replace this flow with Stripe or another
-        provider when ready.
-      </div>
-
-      <div>
-        <label className="text-muted text-sm font-medium">Card (demo)</label>
-        <input
-          type="text"
-          placeholder="4242 4242 4242 4242"
-          className={`${inputClass} opacity-60`}
-          disabled
-        />
+      <div className="rounded-xl border border-dashed border-brand-300/80 bg-brand-50/80 px-4 py-3 text-xs leading-relaxed text-brand-900 dark:border-brand-700/50 dark:bg-brand-950/30 dark:text-brand-200">
+        Secure checkout via <strong>Lemon Squeezy</strong>. You will be redirected to
+        their hosted checkout page to complete your purchase.
       </div>
 
       <button
@@ -85,7 +87,7 @@ export function CheckoutForm() {
         disabled={loading}
         className="btn-primary w-full disabled:opacity-60"
       >
-        {loading ? "Processing…" : "Complete payment — $5"}
+        {loading ? "Initializing…" : "Upgrade to Pro now"}
       </button>
     </form>
   );
