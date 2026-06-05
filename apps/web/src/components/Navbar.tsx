@@ -6,11 +6,6 @@ import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
-const resourceLinks = [
-  { href: "/docs", label: "Documentation" },
-  { href: "/faqs", label: "FAQs" },
-];
-
 function navLinkClass(active: boolean) {
   return active
     ? "text-brand-600 dark:text-brand-400"
@@ -38,42 +33,12 @@ export function Navbar() {
           >
             Pricing
           </Link>
-
-          <div className="group relative">
-            <button
-              type="button"
-              className="text-muted flex items-center gap-1 text-sm font-medium transition hover:text-gray-900 dark:hover:text-zinc-100"
-            >
-              Resources
-              <svg
-                className="h-4 w-4 opacity-70"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M19 9l-7 7-7-7"
-                />
-              </svg>
-            </button>
-            <div className="invisible absolute left-0 top-full pt-2 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-              <div className="border-subtle bg-surface min-w-[200px] overflow-hidden rounded-xl border py-1.5 shadow-card dark:shadow-card-dark">
-                {resourceLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="text-muted block px-4 py-2.5 text-sm transition hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-brand-950/60 dark:hover:text-brand-300"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-
+          <Link
+            href="/faqs"
+            className={`text-sm font-medium transition ${navLinkClass(pathname === "/faqs")}`}
+          >
+            FAQs
+          </Link>
           <Link
             href="/support"
             className={`text-sm font-medium transition ${navLinkClass(pathname === "/support")}`}
@@ -129,15 +94,12 @@ export function Navbar() {
         >
           Pricing
         </Link>
-        {resourceLinks.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            className={`whitespace-nowrap text-xs font-medium ${navLinkClass(pathname === link.href)}`}
-          >
-            {link.label}
-          </Link>
-        ))}
+        <Link
+          href="/faqs"
+          className={`whitespace-nowrap text-xs font-medium ${navLinkClass(pathname === "/faqs")}`}
+        >
+          FAQs
+        </Link>
         <Link
           href="/support"
           className={`whitespace-nowrap text-xs font-medium ${navLinkClass(pathname === "/support")}`}

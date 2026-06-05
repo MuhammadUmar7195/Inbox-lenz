@@ -39,9 +39,6 @@ export default function CheckoutSuccessPage() {
           <Link href="/" className="btn-primary px-8">
             Go to Homepage
           </Link>
-          <Link href="/docs" className="btn-secondary px-8">
-            View Documentation
-          </Link>
         </div>
       </div>
     </div>
