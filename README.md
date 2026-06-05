@@ -20,7 +20,7 @@ Based on `InboxLenz_PRD_Architecture_v1.pdf`.
 ```
 inbox-lenz/
 ├── apps/
-│   ├── web/           # Next.js landing — Clerk auth, pricing, docs, support
+│   ├── web/           # Next.js landing — Clerk auth, pricing, FAQs, support
 │   ├── extension/     # Plasmo — React + TypeScript + Tailwind (entries in src/)
 │   └── backend/       # Express + Drizzle + PostgreSQL
 ├── packages/
@@ -54,7 +54,7 @@ pnpm install
 
 ```bash
 cp apps/backend/.env.example apps/backend/.env
-# Set OPENAI_API_KEY for real AI (optional — mock insights without it)
+# Set GROQ_API_KEY for real AI (optional — mock insights without it)
 pnpm db:push
 pnpm dev:backend
 ```
@@ -69,7 +69,7 @@ cp apps/web/.env.example apps/web/.env
 pnpm dev:web
 ```
 
-Site runs at `http://localhost:3000` — sign up, pricing, docs, FAQs, support, and **Connect extension** (hands Clerk JWT to the extension).
+Site runs at `http://localhost:3000` — sign up, pricing, FAQs, support, and **Connect extension** (hands Clerk JWT to the extension).
 
 ### 5. Chrome extension
 
@@ -111,7 +111,7 @@ Set `CLERK_SECRET_KEY` on the backend and Clerk keys on `apps/web`. Disable `DEV
 | Backend   | Express 5, Node.js                  |
 | Database  | PostgreSQL + Drizzle ORM            |
 | Cache     | Redis (optional)                    |
-| AI        | OpenAI GPT-4o-mini                  |
+| AI        | Groq (Llama 3.3)                    |
 
 ## Privacy
 

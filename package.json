@@ -13,7 +13,10 @@
     "db:migrate": "pnpm --filter @inbox-lenz/backend db:migrate",
     "db:push": "pnpm --filter @inbox-lenz/backend db:push",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "version:patch": "pnpm -r version patch && pnpm install --no-frozen-lockfile",
+    "version:minor": "pnpm -r version minor && pnpm install --no-frozen-lockfile",
+    "version:major": "pnpm -r version major && pnpm install --no-frozen-lockfile"
   },
   "devDependencies": {
     "@types/node": "^22.15.21",
