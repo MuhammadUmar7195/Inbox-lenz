@@ -4,7 +4,7 @@ import type { PlasmoCSConfig } from "plasmo";
 import { useCallback, useEffect, useState } from "react";
 import logoUrl from "url:../../assets/icon.png";
 import { InsightPanel } from "~components/InsightPanel";
-import { processThread as apiProcessThread } from "~services/api";
+import { processThread as apiProcessThread, fetchThreadStatus } from "~services/api";
 import { parseGmailThread } from "~services/gmail-parser";
 import { parseOutlookThread } from "~services/outlook-parser";
 import { getAuthToken, getLocalInsight, setLocalInsight } from "~services/storage";
@@ -142,10 +142,46 @@ function InboxLenzWidget() {
         provider: parsed.provider,
         messages: parsed.messages,
       });
-      setInsight(res.insight);
-      setCached(res.cached);
-      await setLocalInsight(cacheKey, res.insight);
-      setOpen(true);
+
+      if (res.insight) {
+        setInsight(res.insight);
+        setCached(res.cached);
+        await setLocalInsight(cacheKey, res.insight);
+        setOpen(true);
+        return;
+      }
+
+      // If queued, poll for status
+      if (res.jobId) {
+        let attempts = 0;
+        const maxAttempts = 30; // 60 seconds total
+
+        while (attempts < maxAttempts) {
+          const statusRes = await fetchThreadStatus(res.jobId);
+          if (statusRes.status === "completed") {
+            const finalRes = await apiProcessThread({
+              threadId: parsed.threadId,
+              subject: parsed.subject,
+              provider: parsed.provider,
+              messages: parsed.messages,
+            });
+            if (finalRes.insight) {
+              setInsight(finalRes.insight);
+              setCached(finalRes.cached);
+              await setLocalInsight(cacheKey, finalRes.insight);
+              setOpen(true);
+              return;
+            }
+          } else if (statusRes.status === "failed") {
+            throw new Error(statusRes.error ?? "Background summarization failed.");
+          }
+
+          // Wait 2 seconds before next poll
+          await new Promise((resolve) => setTimeout(resolve, 2000));
+          attempts++;
+        }
+        throw new Error("Summarization timed out. Please try again.");
+      }
     } catch (e) {
       const msg = e instanceof Error ? e.message : "Failed to summarize";
       const isAuthError =

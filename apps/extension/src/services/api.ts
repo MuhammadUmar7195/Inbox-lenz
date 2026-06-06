@@ -33,11 +33,20 @@ export async function fetchProfile(): Promise<UserProfile> {
 
 export async function processThread(
   body: ProcessThreadRequest,
-): Promise<ProcessThreadResponse> {
-  return request<ProcessThreadResponse>("/api/threads/process", {
-    method: "POST",
-    body: JSON.stringify(body),
-  });
+): Promise<ProcessThreadResponse & { jobId?: string; status?: string }> {
+  return request<ProcessThreadResponse & { jobId?: string; status?: string }>(
+    "/api/threads/process",
+    {
+      method: "POST",
+      body: JSON.stringify(body),
+    },
+  );
+}
+
+export async function fetchThreadStatus(
+  jobId: string,
+): Promise<{ status: string; error?: string }> {
+  return request<{ status: string; error?: string }>(`/api/threads/status/${jobId}`);
 }
 
 export async function fetchHistory(): Promise<HistoryEntry[]> {

@@ -30,7 +30,9 @@ webhooksRouter.post("/clerk", async (req, res) => {
     return;
   }
 
-  const payload = JSON.stringify(req.body);
+  const payload = (req as any).rawBody
+    ? (req as any).rawBody.toString("utf8")
+    : JSON.stringify(req.body);
 
   const wh = new Webhook(WEBHOOK_SECRET);
 

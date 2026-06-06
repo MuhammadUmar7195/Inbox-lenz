@@ -5,6 +5,7 @@ import { config as backendConfig } from "../config.js";
 import type { AuthedRequest } from "../middleware/auth.js";
 import { requireAuth } from "../middleware/auth.js";
 import { processLimiter } from "../middleware/rate-limiter.js";
+import { summaryQueue } from "../services/queue.js";
 import {
   deleteUserData,
   getHistory,
@@ -53,7 +54,27 @@ apiRouter.post(
 
     try {
       const result = await processThread(req.inboxUser!, parsed.data);
-      res.json(result);
+
+      // If result already contains the insight (cached), return it immediately
+      if (result.insight) {
+        res.json(result);
+        return;
+      }
+
+      // Otherwise, queue the job for background processing
+      const job = await summaryQueue.add(`summary:${req.inboxUser!.id}`, {
+        userId: req.inboxUser!.id,
+        threadId: parsed.data.threadId,
+        subject: parsed.data.subject,
+        messages: parsed.data.messages,
+        messagesHash: result.messagesHash,
+      });
+
+      res.json({
+        ...result,
+        jobId: job.id,
+        status: "queued",
+      });
     } catch (e) {
       if (e instanceof Error && e.message === "WEEKLY_LIMIT_REACHED") {
         res.status(429).json({
@@ -66,6 +87,30 @@ apiRouter.post(
     }
   },
 );
+
+apiRouter.get("/threads/status/:jobId", requireAuth, async (req, res) => {
+  const { jobId } = req.params;
+  if (!jobId || typeof jobId !== "string") {
+    res.status(400).json({ error: "Invalid jobId" });
+    return;
+  }
+  const job = await summaryQueue.getJob(jobId);
+
+  if (!job) {
+    res.status(404).json({ error: "Job not found" });
+    return;
+  }
+
+  const state = await job.getState();
+
+  if (state === "completed") {
+    res.json({ status: "completed" });
+  } else if (state === "failed") {
+    res.json({ status: "failed", error: job.failedReason });
+  } else {
+    res.json({ status: state });
+  }
+});
 
 apiRouter.get("/history", requireAuth, async (req: AuthedRequest, res) => {
   const limit = Math.min(Number(req.query.limit) || 20, 50);

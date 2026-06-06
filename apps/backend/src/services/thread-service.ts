@@ -6,10 +6,9 @@ import {
   type ThreadInsight,
   type UserProfile,
 } from "@inbox-lenz/shared";
-import { and, desc, eq, gte, lte, sql } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, lte, sql } from "drizzle-orm";
 import { db } from "../db/index.js";
 import { emailThreads, threadSummaries, usageDaily, users } from "../db/schema.js";
-import { generateThreadInsight } from "./ai.js";
 import { cacheGet, cacheSet } from "./cache.js";
 import { hashMessages } from "./email-parser.js";
 
@@ -92,10 +91,50 @@ export async function getUserProfile(
   };
 }
 
+export async function updateThreadWithInsight(
+  userId: string,
+  externalThreadId: string,
+  insight: ThreadInsight,
+  messagesHash: string,
+): Promise<void> {
+  const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+  if (!user) return;
+
+  const [thread] = await db
+    .select()
+    .from(emailThreads)
+    .where(
+      and(
+        eq(emailThreads.externalThreadId, externalThreadId),
+        eq(emailThreads.userId, userId),
+      ),
+    )
+    .limit(1);
+
+  if (!thread) return;
+
+  await db.insert(threadSummaries).values({
+    threadId: thread.id,
+    tldr: insight.tldr,
+    owners: insight.owners,
+    deadlines: insight.deadlines,
+    actionItems: insight.actionItems,
+    contradictions: insight.contradictions,
+    unresolvedQuestions: insight.unresolvedQuestions,
+    replyDrafts: insight.replyDrafts,
+    historicalContext: insight.historicalContext,
+    rawMessagesHash: messagesHash,
+  });
+
+  if (user.plan === "free") {
+    await incrementUsage(userId);
+  }
+}
+
 export async function processThread(
   user: typeof users.$inferSelect,
   body: ProcessThreadRequest,
-): Promise<ProcessThreadResponse> {
+): Promise<ProcessThreadResponse & { messagesHash: string }> {
   const messagesHash = hashMessages(body.messages);
   const cacheKey = `insight:${user.id}:${body.provider}:${body.threadId}:${messagesHash}`;
 
@@ -106,6 +145,7 @@ export async function processThread(
       insight: cachedInsight,
       cached: true,
       summariesRemaining: user.plan === "pro" ? null : summariesRemainingForFree(count),
+      messagesHash,
     };
   }
 
@@ -166,6 +206,7 @@ export async function processThread(
       insight,
       cached: true,
       summariesRemaining: user.plan === "pro" ? null : summariesRemainingForFree(count),
+      messagesHash,
     };
   }
 
@@ -176,32 +217,12 @@ export async function processThread(
     }
   }
 
-  const insight = await generateThreadInsight(body.threadId, body.subject, body.messages);
-
-  await db.insert(threadSummaries).values({
-    threadId: dbThread.id,
-    tldr: insight.tldr,
-    owners: insight.owners,
-    deadlines: insight.deadlines,
-    actionItems: insight.actionItems,
-    contradictions: insight.contradictions,
-    unresolvedQuestions: insight.unresolvedQuestions,
-    replyDrafts: insight.replyDrafts,
-    historicalContext: insight.historicalContext,
-    rawMessagesHash: messagesHash,
-  });
-
-  if (user.plan === "free") {
-    await incrementUsage(user.id);
-  }
-
-  await cacheSet(cacheKey, insight);
-
   const count = await getSummariesThisWeek(user.id);
   return {
-    insight,
+    insight: null as any,
     cached: false,
     summariesRemaining: user.plan === "pro" ? null : summariesRemainingForFree(count),
+    messagesHash,
   };
 }
 
@@ -287,7 +308,7 @@ export async function cleanupOldSummaries(days = 30): Promise<number> {
   if (oldSummaries.length === 0) return 0;
 
   const ids = oldSummaries.map((s) => s.id);
-  await db.delete(threadSummaries).where(sql`${threadSummaries.id} IN ${ids}`);
+  await db.delete(threadSummaries).where(inArray(threadSummaries.id, ids));
 
   return ids.length;
 }
