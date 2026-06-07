@@ -1,6 +1,7 @@
 import type { HistoryEntry, UserProfile } from "@inbox-lenz/shared";
 import { useEffect, useState } from "react";
 import logoUrl from "url:../assets/icon.png";
+import productImage from "url:../assets/product-image.png";
 import { HistoryPanel } from "~components/HistoryPanel";
 import { fetchHistory, fetchProfile } from "~services/api";
 import { getAuthToken } from "~services/storage";
@@ -79,27 +80,42 @@ function IndexPopup() {
 
       <div className="flex min-h-0 flex-1 flex-col">
         {!hasToken ? (
-          <section className="mb-4 flex-none rounded-lg border border-brand-100 bg-brand-50 p-4">
-            <p className="text-sm font-medium leading-relaxed text-gray-700">
-              Sign in on the website to use free summaries and sync your account.
-            </p>
-            <div className="mt-3 flex gap-2">
-              <button
-                type="button"
-                onClick={() => openWeb("/sign-in")}
-                className="flex-1 rounded-md border border-brand-200 bg-white py-2 text-xs font-semibold text-brand-700 hover:bg-brand-50"
-              >
-                Sign in
-              </button>
-              <button
-                type="button"
-                onClick={() => openWeb("/sign-up")}
-                className="flex-1 rounded-md bg-brand-600 py-2 text-xs font-semibold text-white hover:bg-brand-700"
-              >
-                Sign up
-              </button>
+          <>
+            <section className="mb-4 flex-none rounded-lg border border-brand-100 bg-brand-50 p-4">
+              <p className="text-sm font-medium leading-relaxed text-gray-700">
+                Sign in on the website to use free summaries and sync your account.
+              </p>
+              <div className="mt-3 flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => openWeb("/sign-in")}
+                  className="flex-1 rounded-md border border-brand-200 bg-white py-2 text-xs font-semibold text-brand-700 hover:bg-brand-50"
+                >
+                  Sign in
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openWeb("/sign-up")}
+                  className="flex-1 rounded-md bg-brand-600 py-2 text-xs font-semibold text-white hover:bg-brand-700"
+                >
+                  Sign up
+                </button>
+              </div>
+            </section>
+
+            <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center py-2">
+              <div className="flex min-h-0 w-full flex-1 items-center justify-center">
+                <img
+                  src={productImage}
+                  alt="Inbox Lenz Preview"
+                  className="max-h-full w-full rounded-lg border border-gray-100 object-contain shadow-sm"
+                />
+              </div>
+              <p className="mt-3 max-w-[280px] text-center text-xs font-medium leading-relaxed text-gray-500">
+                Join 1,000+ smart professionals saving 2 hours every week.
+              </p>
             </div>
-          </section>
+          </>
         ) : (
           <>
             {error && (

@@ -39,7 +39,7 @@
   }
 
   ::-webkit-scrollbar {
-    @apply w-1.5 h-1.5;
+    @apply h-1.5 w-1.5;
   }
 
   ::-webkit-scrollbar-track {
@@ -100,7 +100,7 @@
   }
 
   .custom-scrollbar::-webkit-scrollbar {
-    @apply w-1.5 h-1.5;
+    @apply h-1.5 w-1.5;
   }
 
   .custom-scrollbar::-webkit-scrollbar-track {
