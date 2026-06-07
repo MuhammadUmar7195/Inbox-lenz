@@ -37,6 +37,18 @@
   h4 {
     @apply font-display tracking-tight;
   }
+
+  ::-webkit-scrollbar {
+    @apply w-1.5 h-1.5;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-brand-200 hover:bg-brand-300 dark:bg-brand-800 dark:hover:bg-brand-700;
+  }
 }
 
 @layer components {
@@ -85,5 +97,17 @@
       linear-gradient(rgb(var(--border) / 0.4) 1px, transparent 1px),
       linear-gradient(90deg, rgb(var(--border) / 0.4) 1px, transparent 1px);
     background-size: 48px 48px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    @apply w-1.5 h-1.5;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-brand-200 hover:bg-brand-300 dark:bg-brand-800 dark:hover:bg-brand-700;
   }
 }
