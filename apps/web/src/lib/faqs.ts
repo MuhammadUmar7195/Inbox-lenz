@@ -9,12 +9,12 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "How does the free plan work?",
     answer:
-      "Free accounts get 20 summaries per week (resets each Monday UTC). Sign up on the website, connect the extension, and start summarizing threads from Gmail or Outlook.",
+      "Free accounts get 15 summaries per week (resets each Monday UTC). Sign up on the website, connect the extension, and start summarizing threads from Gmail or Outlook.",
   },
   {
     question: "What does Pro include?",
     answer:
-      "Pro costs $5 every 3 months and removes the weekly summary cap so you get unlimited access for heavy inbox workflows.",
+      "Pro costs $10 per month and removes the weekly summary cap so you get unlimited access for heavy inbox workflows.",
   },
   {
     question: "Where do I sign in?",

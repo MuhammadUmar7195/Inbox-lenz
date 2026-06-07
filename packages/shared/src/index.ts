@@ -68,4 +68,4 @@ export type UserProfile = {
   summariesLimit: number;
 };
 
-export const FREE_WEEKLY_SUMMARY_LIMIT = 20;
+export const FREE_WEEKLY_SUMMARY_LIMIT = 15;

@@ -11,7 +11,7 @@ export const PLANS = {
     name: "Free",
     price: "$0",
     period: "/ week",
-    summaries: "20 summaries per week",
+    summaries: "15 summaries per week",
     features: [
       "Gmail & Outlook support",
       "Thread TLDR & action items",
@@ -22,7 +22,7 @@ export const PLANS = {
   pro: {
     id: "pro" as const,
     name: "Pro",
-    price: "$5",
+    price: "$10",
     period: "/ month",
     lemonSqueezyVariantId: process.env.NEXT_PUBLIC_LS_VARIANT_ID ?? "",
     summaries: "Unlimited summaries",

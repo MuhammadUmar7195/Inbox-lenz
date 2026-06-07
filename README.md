@@ -13,7 +13,7 @@ Based on `InboxLenz_PRD_Architecture_v1.pdf`.
 - Smart reply drafts
 - Local context cache (Chrome storage + Redis + DB)
 - History panel in popup
-- Free tier: 20 summaries/week
+- Free tier: 15 summaries/week
 
 ## Monorepo layout
 

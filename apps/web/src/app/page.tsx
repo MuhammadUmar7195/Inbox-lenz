@@ -34,7 +34,7 @@ export default function ProductPage() {
             style={{ animationDelay: "240ms" }}
           >
             <Link href="/sign-up" className="btn-primary">
-              Start free — 20 summaries/week
+              Start free — 15 summaries/week
             </Link>
             <Link href="/pricing" className="btn-secondary">
               View pricing

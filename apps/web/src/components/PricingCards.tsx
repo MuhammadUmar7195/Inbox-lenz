@@ -4,57 +4,58 @@ import Link from "next/link";
 export function PricingCards() {
   return (
     <div className="grid gap-8 md:grid-cols-2">
-      <div className="card p-8">
-        <h3 className="font-display text-xl font-semibold">{PLANS.free.name}</h3>
-        <p className="mt-3">
-          <span className="font-display text-5xl font-bold tracking-tight">
-            {PLANS.free.price}
-          </span>
-          <span className="text-muted ml-2">{PLANS.free.period}</span>
-        </p>
-        <p className="mt-3 text-sm font-semibold text-brand-600 dark:text-brand-400">
-          {PLANS.free.summaries}
-        </p>
-        <ul className="mt-8 space-y-3">
-          {PLANS.free.features.map((f) => (
-            <li key={f} className="text-muted flex gap-3 text-sm">
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-100 text-xs text-brand-700 dark:bg-brand-950 dark:text-brand-300">
-                ✓
-              </span>
-              {f}
-            </li>
-          ))}
-        </ul>
+      <div className="card flex h-full flex-col p-8">
+        <div className="flex-1">
+          <h3 className="font-display text-xl font-semibold">{PLANS.free.name}</h3>
+          <p className="mt-3">
+            <span className="font-display text-5xl font-bold tracking-tight">
+              {PLANS.free.price}
+            </span>
+            <span className="text-muted ml-2">{PLANS.free.period}</span>
+          </p>
+          <p className="mt-3 text-sm font-semibold text-brand-600 dark:text-brand-400">
+            {PLANS.free.summaries}
+          </p>
+          <ul className="mt-8 space-y-3">
+            {PLANS.free.features.map((f) => (
+              <li key={f} className="text-muted flex gap-3 text-sm">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-100 text-xs text-brand-700 dark:bg-brand-950 dark:text-brand-300">
+                  ✓
+                </span>
+                {f}
+              </li>
+            ))}
+          </ul>
+        </div>
         <Link href="/sign-up" className="btn-secondary mt-10 block w-full text-center">
           Get started free
         </Link>
       </div>
 
-      <div className="card relative overflow-hidden border-2 border-brand-500 p-8 shadow-glow dark:border-brand-500/60 dark:shadow-glow-dark">
+      <div className="card relative flex h-full flex-col overflow-hidden border-2 border-brand-500 p-8 shadow-glow dark:border-brand-500/60 dark:shadow-glow-dark">
         <div className="pointer-events-none absolute -right-20 -top-20 h-40 w-40 rounded-full bg-brand-400/20 blur-3xl dark:bg-brand-500/10" />
-        <span className="absolute right-6 top-0 -translate-y-1/2 rounded-full bg-brand-600 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white dark:bg-brand-500">
-          Popular
-        </span>
-        <h3 className="font-display text-xl font-semibold">{PLANS.pro.name}</h3>
-        <p className="mt-3">
-          <span className="font-display text-5xl font-bold tracking-tight">
-            {PLANS.pro.price}
-          </span>
-          <span className="text-muted ml-2">{PLANS.pro.period}</span>
-        </p>
-        <p className="mt-3 text-sm font-semibold text-brand-600 dark:text-brand-400">
-          {PLANS.pro.summaries}
-        </p>
-        <ul className="mt-8 space-y-3">
-          {PLANS.pro.features.map((f) => (
-            <li key={f} className="text-muted flex gap-3 text-sm">
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-600 text-xs text-white dark:bg-brand-500">
-                ✓
-              </span>
-              {f}
-            </li>
-          ))}
-        </ul>
+        <div className="flex-1">
+          <h3 className="font-display text-xl font-semibold">{PLANS.pro.name}</h3>
+          <p className="mt-3">
+            <span className="font-display text-5xl font-bold tracking-tight">
+              {PLANS.pro.price}
+            </span>
+            <span className="text-muted ml-2">{PLANS.pro.period}</span>
+          </p>
+          <p className="mt-3 text-sm font-semibold text-brand-600 dark:text-brand-400">
+            {PLANS.pro.summaries}
+          </p>
+          <ul className="mt-8 space-y-3">
+            {PLANS.pro.features.map((f) => (
+              <li key={f} className="text-muted flex gap-3 text-sm">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-600 text-xs text-white dark:bg-brand-500">
+                  ✓
+                </span>
+                {f}
+              </li>
+            ))}
+          </ul>
+        </div>
         <Link href="/checkout" className="btn-primary mt-10 block w-full text-center">
           Upgrade to Pro
         </Link>

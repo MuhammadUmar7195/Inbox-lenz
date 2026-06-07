@@ -19,7 +19,7 @@ export default async function CheckoutPage() {
       <PageHeader
         label="Pro"
         title="Upgrade to Pro"
-        description="$5 for unlimited summaries every 3 months. Payment is simulated for now — wire a real gateway when you're ready."
+        description="$10/month for unlimited summaries. Payment is simulated for now — wire a real gateway when you're ready."
       />
       <CheckoutForm />
     </div>
