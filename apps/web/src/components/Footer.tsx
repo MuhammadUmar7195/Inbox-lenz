@@ -30,6 +30,10 @@ export function Footer() {
                 { href: "/sign-up", label: "Sign up" },
               ],
             },
+            {
+              title: "Legal",
+              links: [{ href: "/privacy", label: "Privacy Policy" }],
+            },
           ].map((col) => (
             <div key={col.title}>
               <h3 className="text-muted font-display text-xs font-semibold uppercase tracking-widest">
