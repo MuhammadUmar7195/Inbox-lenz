@@ -32,7 +32,7 @@ export const globalLimiter = rateLimit({
  */
 export const processLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,
-  max: 20,
+  max: Number(process.env.RATE_LIMIT_MAX ?? 60),
   standardHeaders: true,
   legacyHeaders: false,
   message: {
