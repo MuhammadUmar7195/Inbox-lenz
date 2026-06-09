@@ -10,6 +10,9 @@ export function getRedis(): Redis | null {
       maxRetriesPerRequest: 1,
       lazyConnect: true,
     });
+    redis.on("error", (err) => {
+      console.error("[Redis] Connection error:", err);
+    });
     return redis;
   } catch {
     return null;

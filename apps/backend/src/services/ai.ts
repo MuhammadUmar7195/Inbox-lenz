@@ -190,9 +190,23 @@ export async function generateThreadInsight(
     ],
   });
 
-  const merged = JSON.parse(
-    mergeRes.choices[0]?.message?.content ?? "{}",
-  ) as Partial<ThreadInsight>;
+  let merged: Partial<ThreadInsight> = {};
+  try {
+    merged = JSON.parse(
+      mergeRes.choices[0]?.message?.content ?? "{}",
+    ) as Partial<ThreadInsight>;
+  } catch (error) {
+    console.error("Failed to parse merge insight response from LLM:", error);
+    merged = {
+      tldr: chunkSummaries[0] || "Unable to parse summary insight from email thread.",
+      actionItems: [],
+      owners: [],
+      deadlines: [],
+      contradictions: [],
+      unresolvedQuestions: [],
+      historicalContext: null,
+    };
+  }
 
   const tldr = merged.tldr ?? "Unable to summarize thread.";
   const actionItems = (merged.actionItems ?? []) as ActionItem[];
