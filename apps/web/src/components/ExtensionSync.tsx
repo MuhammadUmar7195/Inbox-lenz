@@ -31,8 +31,6 @@ export function ExtensionSync() {
                     "Failed to notify extension of sign-out:",
                     chromeApi.runtime.lastError.message,
                   );
-                } else {
-                  console.log("Extension auth cleared:", res);
                 }
               },
             );

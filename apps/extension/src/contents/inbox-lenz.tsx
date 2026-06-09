@@ -71,8 +71,6 @@ function InboxLenzWidget() {
 
   useEffect(() => {
     if (isOnConnectPage) {
-      console.log("On connection page, initiating auto-identification...");
-
       const announce = () => {
         window.postMessage(
           { type: "INBOX_LENZ_EXTENSION_READY", extensionId: chrome.runtime.id },
@@ -87,7 +85,6 @@ function InboxLenzWidget() {
 
       const handleMessage = (event: MessageEvent) => {
         if (event.data?.type === "INBOX_LENZ_PING_EXTENSION") {
-          console.log("Received PING from website, replying with ID...");
           announce();
         }
       };
