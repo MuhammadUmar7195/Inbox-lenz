@@ -17,7 +17,7 @@ export const providerEnum = pgEnum("provider", ["gmail", "outlook"]);
 export const users = pgTable("users", {
   id: uuid("id").primaryKey().defaultRandom(),
   clerkId: text("clerk_id").notNull().unique(),
-  email: text("email").notNull(),
+  email: text("email").notNull().unique(),
   plan: planEnum("plan").notNull().default("free"),
   lemonSqueezyCustomerId: text("ls_customer_id"),
   lemonSqueezySubscriptionId: text("ls_subscription_id"),

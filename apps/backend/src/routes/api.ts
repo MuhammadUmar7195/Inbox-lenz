@@ -149,6 +149,10 @@ apiRouter.post("/checkout", requireAuth, async (req: AuthedRequest, res) => {
       },
     });
 
+    if (checkout.error) {
+      throw checkout.error;
+    }
+
     const url = checkout.data?.data.attributes.url;
     if (!url) {
       throw new Error("Lemon Squeezy did not return a checkout URL");
