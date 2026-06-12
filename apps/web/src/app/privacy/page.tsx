@@ -71,7 +71,7 @@ export default function PrivacyPage() {
                   href="/"
                   className="text-brand-600 hover:underline dark:text-brand-400"
                 >
-                  inboxlenz.app
+                  inboxlenz.site
                 </Link>
                 ), use our browser extension, and subscribe to our services. By using our
                 services, you consent to the practices described in this policy.

@@ -19,7 +19,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Where do I sign in?",
     answer:
-      "Authentication happens on inboxlenz.app (this site) via Clerk. After signing in, open Connect extension to link your session to the Chrome extension.",
+      "Authentication happens on inboxlenz.site (this site) via Clerk. After signing in, open Connect extension to link your session to the Chrome extension.",
   },
   {
     question: "Is my email content stored?",

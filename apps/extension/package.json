@@ -1,7 +1,7 @@
 {
   "name": "@inbox-lenz/extension",
   "displayName": "Inbox Lenz",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Turn email threads into actionable knowledge inside Gmail and Outlook",
   "scripts": {
@@ -34,7 +34,10 @@
       "http://localhost:3001/*",
       "http://127.0.0.1:3001/*",
       "http://localhost:3000/*",
-      "http://127.0.0.1:3000/*"
+      "http://127.0.0.1:3000/*",
+      "https://inboxlenz.site/*",
+      "https://www.inboxlenz.site/*",
+      "https://*.inboxlenz.site/*"
     ],
     "permissions": [
       "storage",
@@ -46,9 +49,9 @@
       "matches": [
         "http://localhost:3000/*",
         "http://127.0.0.1:3000/*",
-        "https://inboxlenz.app/*",
-        "https://www.inboxlenz.app/*",
-        "https://*.inboxlenz.app/*"
+        "https://inboxlenz.site/*",
+        "https://www.inboxlenz.site/*",
+        "https://*.inboxlenz.site/*"
       ]
     }
   }

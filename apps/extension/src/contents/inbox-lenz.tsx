@@ -17,9 +17,9 @@ export const config: PlasmoCSConfig = {
     "https://outlook.office.com/*",
     "https://outlook.office365.com/*",
     "http://localhost:3000/*",
-    "https://inboxlenz.app/*",
-    "https://www.inboxlenz.app/*",
-    "https://*.inboxlenz.app/*",
+    "https://inboxlenz.site/*",
+    "https://www.inboxlenz.site/*",
+    "https://*.inboxlenz.site/*",
   ],
   run_at: "document_idle",
 };
