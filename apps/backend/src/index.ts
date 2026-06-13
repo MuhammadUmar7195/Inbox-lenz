@@ -1,5 +1,6 @@
 import cors from "cors";
 import express from "express";
+import helmet from "helmet";
 import { config } from "./config.js";
 import { clerk } from "./middleware/auth.js";
 import { globalLimiter } from "./middleware/rate-limiter.js";
@@ -8,7 +9,13 @@ import { webhooksRouter } from "./routes/webhooks.js";
 
 const app = express();
 
+app.disable("x-powered-by");
 app.set("trust proxy", 1);
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: "cross-origin" },
+  }),
+);
 app.use(globalLimiter);
 app.use(
   cors({

@@ -32,63 +32,67 @@ const processSchema = z.object({
 
 export const apiRouter = Router();
 
+const PUBLIC_PATHS = ["/health"];
+
+apiRouter.use((req, res, next) => {
+  if (PUBLIC_PATHS.includes(req.path)) {
+    return next();
+  }
+  return requireAuth(req, res, next);
+});
+
 apiRouter.get("/health", (_req, res) => {
   res.json({ ok: true, service: "inbox-lenz-api" });
 });
 
-apiRouter.get("/me", requireAuth, async (req: AuthedRequest, res) => {
+apiRouter.get("/me", async (req: AuthedRequest, res) => {
   const profile = await getUserProfile(req.inboxUser!);
   res.json(profile);
 });
 
-apiRouter.post(
-  "/threads/process",
-  requireAuth,
-  processLimiter,
-  async (req: AuthedRequest, res) => {
-    const parsed = processSchema.safeParse(req.body);
-    if (!parsed.success) {
-      res.status(400).json({ error: "Invalid request", details: parsed.error.flatten() });
+apiRouter.post("/threads/process", processLimiter, async (req: AuthedRequest, res) => {
+  const parsed = processSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: "Invalid request", details: parsed.error.flatten() });
+    return;
+  }
+
+  try {
+    const result = await processThread(req.inboxUser!, parsed.data);
+
+    // If result already contains the insight (cached), return it immediately
+    if (result.insight) {
+      res.json(result);
       return;
     }
 
-    try {
-      const result = await processThread(req.inboxUser!, parsed.data);
+    // Otherwise, queue the job for background processing
+    const job = await summaryQueue.add(`summary:${req.inboxUser!.id}`, {
+      userId: req.inboxUser!.id,
+      threadId: parsed.data.threadId,
+      subject: parsed.data.subject,
+      messages: parsed.data.messages,
+      messagesHash: result.messagesHash,
+    });
 
-      // If result already contains the insight (cached), return it immediately
-      if (result.insight) {
-        res.json(result);
-        return;
-      }
-
-      // Otherwise, queue the job for background processing
-      const job = await summaryQueue.add(`summary:${req.inboxUser!.id}`, {
-        userId: req.inboxUser!.id,
-        threadId: parsed.data.threadId,
-        subject: parsed.data.subject,
-        messages: parsed.data.messages,
-        messagesHash: result.messagesHash,
+    res.json({
+      ...result,
+      jobId: job.id,
+      status: "queued",
+    });
+  } catch (e) {
+    if (e instanceof Error && e.message === "WEEKLY_LIMIT_REACHED") {
+      res.status(429).json({
+        error: "Weekly summary limit reached",
+        message: "Upgrade to Pro for unlimited summaries.",
       });
-
-      res.json({
-        ...result,
-        jobId: job.id,
-        status: "queued",
-      });
-    } catch (e) {
-      if (e instanceof Error && e.message === "WEEKLY_LIMIT_REACHED") {
-        res.status(429).json({
-          error: "Weekly summary limit reached",
-          message: "Upgrade to Pro for unlimited summaries.",
-        });
-        return;
-      }
-      throw e;
+      return;
     }
-  },
-);
+    throw e;
+  }
+});
 
-apiRouter.get("/threads/status/:jobId", requireAuth, async (req, res) => {
+apiRouter.get("/threads/status/:jobId", async (req, res) => {
   const { jobId } = req.params;
   if (!jobId || typeof jobId !== "string") {
     res.status(400).json({ error: "Invalid jobId" });
@@ -112,18 +116,18 @@ apiRouter.get("/threads/status/:jobId", requireAuth, async (req, res) => {
   }
 });
 
-apiRouter.get("/history", requireAuth, async (req: AuthedRequest, res) => {
+apiRouter.get("/history", async (req: AuthedRequest, res) => {
   const limit = Math.min(Number(req.query.limit) || 20, 50);
   const history = await getHistory(req.inboxUser!.id, limit);
   res.json({ items: history });
 });
 
-apiRouter.delete("/me/data", requireAuth, async (req: AuthedRequest, res) => {
+apiRouter.delete("/me/data", async (req: AuthedRequest, res) => {
   await deleteUserData(req.inboxUser!.id);
   res.json({ deleted: true });
 });
 
-apiRouter.post("/checkout", requireAuth, async (req: AuthedRequest, res) => {
+apiRouter.post("/checkout", async (req: AuthedRequest, res) => {
   const { variantId } = req.body;
   if (!variantId) {
     res.status(400).json({ error: "Missing variantId" });
