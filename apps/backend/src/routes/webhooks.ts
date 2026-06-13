@@ -86,6 +86,10 @@ webhooksRouter.post("/lemon-squeezy", async (req: any, res) => {
     return res.status(401).send("Unauthorized");
   }
 
+  if (!req.rawBody) {
+    return res.status(400).send("Bad Request: Missing raw body");
+  }
+
   const hmac = crypto.createHmac("sha256", secret);
   const digest = hmac.update(req.rawBody).digest("hex");
 

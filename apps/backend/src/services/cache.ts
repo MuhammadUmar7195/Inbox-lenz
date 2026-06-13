@@ -23,7 +23,11 @@ export async function cacheGet<T>(key: string): Promise<T | null> {
   const client = getRedis();
   if (!client) return null;
   try {
-    await client.connect().catch(() => {});
+    if (client.status === "wait") {
+      await client.connect().catch(() => {
+        console.error("[Redis] Failed to connect");
+      });
+    }
     const raw = await client.get(key);
     if (!raw) return null;
     return JSON.parse(raw) as T;
@@ -40,7 +44,11 @@ export async function cacheSet(
   const client = getRedis();
   if (!client) return;
   try {
-    await client.connect().catch(() => {});
+    if (client.status === "wait") {
+      await client.connect().catch(() => {
+        console.error("[Redis] Failed to connect");
+      });
+    }
     await client.set(key, JSON.stringify(value), "EX", ttlSeconds);
   } catch {
     /* ignore cache failures */

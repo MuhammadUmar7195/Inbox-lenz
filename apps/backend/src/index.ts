@@ -12,7 +12,26 @@ app.set("trust proxy", 1);
 app.use(globalLimiter);
 app.use(
   cors({
-    origin: config.corsOrigin === "*" ? true : config.corsOrigin.split(","),
+    origin: (origin, callback) => {
+      if (!origin) return callback(null, true);
+
+      const allowedOrigins = config.corsOrigin.split(",");
+      const isDev = process.env.NODE_ENV !== "production";
+
+      if (config.corsOrigin === "*") {
+        if (isDev) {
+          return callback(null, true);
+        } else {
+          return callback(null, false);
+        }
+      }
+
+      if (allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(null, false);
+    },
     credentials: true,
   }),
 );
