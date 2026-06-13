@@ -48,8 +48,6 @@ export function ConnectExtensionClient({ extensionId: initialExtensionId }: Prop
     };
   }, [detectedId]);
 
-
-
   const connect = useCallback(async () => {
     setStatus("sending");
     setError(null);
@@ -154,14 +152,15 @@ export function ConnectExtensionClient({ extensionId: initialExtensionId }: Prop
         <div className="space-y-4 rounded-xl border border-green-200 bg-green-50/80 p-5 text-sm text-green-900 dark:border-green-900 dark:bg-green-950/40 dark:text-green-200">
           <p className="font-semibold">Extension connected successfully!</p>
           <p className="text-xs text-green-700 dark:text-green-300">
-            You can now close this tab and start summarizing your email threads using the floating widget or extension popup.
+            You can now close this tab and start summarizing your email threads using the
+            floating widget or extension popup.
           </p>
           <div className="flex flex-col gap-2 pt-2 sm:flex-row">
             <a
               href="https://mail.google.com/mail/u/0/#inbox"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 rounded-lg bg-white px-3 py-2 text-center text-xs font-semibold text-gray-700 shadow-sm border border-gray-200 hover:bg-gray-50 dark:bg-zinc-800 dark:text-zinc-200 dark:border-zinc-700 dark:hover:bg-zinc-700"
+              className="flex-1 rounded-lg border border-gray-200 bg-white px-3 py-2 text-center text-xs font-semibold text-gray-700 shadow-sm hover:bg-gray-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700"
             >
               Open Gmail
             </a>
@@ -169,7 +168,7 @@ export function ConnectExtensionClient({ extensionId: initialExtensionId }: Prop
               href="https://outlook.live.com/mail/0/inbox"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 rounded-lg bg-white px-3 py-2 text-center text-xs font-semibold text-gray-700 shadow-sm border border-gray-200 hover:bg-gray-50 dark:bg-zinc-800 dark:text-zinc-200 dark:border-zinc-700 dark:hover:bg-zinc-700"
+              className="flex-1 rounded-lg border border-gray-200 bg-white px-3 py-2 text-center text-xs font-semibold text-gray-700 shadow-sm hover:bg-gray-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700"
             >
               Open Outlook
             </a>

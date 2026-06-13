@@ -174,9 +174,10 @@ export async function generateThreadInsight(
     }
   }
 
-  const threadContext = chunks.length > 1
-    ? formatThreadForPrompt(messages.slice(-3))
-    : formatThreadForPrompt(messages);
+  const threadContext =
+    chunks.length > 1
+      ? formatThreadForPrompt(messages.slice(-3))
+      : formatThreadForPrompt(messages);
 
   const mergeRes = await groq.chat.completions.create({
     model: model,

@@ -61,16 +61,25 @@ export function parseOutlookThread(): {
       }
 
       if (from === "unknown") {
-        const senderNameEl = parent.querySelector('[data-sender-name], [aria-label*="From"]');
+        const senderNameEl = parent.querySelector(
+          '[data-sender-name], [aria-label*="From"]',
+        );
         if (senderNameEl) {
-          const nameVal = senderNameEl.getAttribute("data-sender-name") || senderNameEl.textContent?.trim();
+          const nameVal =
+            senderNameEl.getAttribute("data-sender-name") ||
+            senderNameEl.textContent?.trim();
           if (nameVal) from = nameVal;
         }
       }
 
-      const timeEl = parent.querySelector('time, [title*=" AM"], [title*=" PM"], [title*="am"], [title*="pm"], [aria-label*="Sent"]');
+      const timeEl = parent.querySelector(
+        'time, [title*=" AM"], [title*=" PM"], [title*="am"], [title*="pm"], [aria-label*="Sent"]',
+      );
       if (timeEl) {
-        const rawDate = timeEl.getAttribute("title") || timeEl.getAttribute("aria-label") || timeEl.textContent?.trim();
+        const rawDate =
+          timeEl.getAttribute("title") ||
+          timeEl.getAttribute("aria-label") ||
+          timeEl.textContent?.trim();
         if (rawDate) {
           const cleanedDate = rawDate.replace(/Sent:\s*/i, "").trim();
           const parsedTime = Date.parse(cleanedDate);
