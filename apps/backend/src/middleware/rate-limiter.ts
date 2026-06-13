@@ -35,6 +35,9 @@ export const processLimiter = rateLimit({
   max: Number(process.env.RATE_LIMIT_MAX ?? 60),
   standardHeaders: true,
   legacyHeaders: false,
+  validate: {
+    keyGeneratorIpFallback: false,
+  },
   message: {
     error: "Processing limit exceeded",
     message: "You have reached your hourly limit for thread summaries.",
