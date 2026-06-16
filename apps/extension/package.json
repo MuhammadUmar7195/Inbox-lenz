@@ -42,7 +42,6 @@
     "permissions": [
       "storage",
       "activeTab",
-      "tabs",
       "alarms"
     ],
     "externally_connectable": {
