@@ -37,7 +37,8 @@
       "http://127.0.0.1:3000/*",
       "https://inboxlenz.site/*",
       "https://www.inboxlenz.site/*",
-      "https://*.inboxlenz.site/*"
+      "https://*.inboxlenz.site/*",
+      "https://inbox-lenz.onrender.com/*"
     ],
     "permissions": [
       "storage",

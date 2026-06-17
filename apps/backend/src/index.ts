@@ -33,7 +33,12 @@ app.use(
         }
       }
 
-      if (allowedOrigins.includes(origin)) {
+      if (
+        allowedOrigins.includes(origin) ||
+        origin.startsWith("chrome-extension://") ||
+        origin === "https://mail.google.com" ||
+        origin.startsWith("https://outlook.")
+      ) {
         return callback(null, true);
       }
 
