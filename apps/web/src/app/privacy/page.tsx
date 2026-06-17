@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPage() {
-  const lastUpdated = "June 7, 2026";
+  const lastUpdated = "June 17, 2026";
 
   const sections = [
     { id: "introduction", title: "1. Introduction" },

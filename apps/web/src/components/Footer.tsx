@@ -32,7 +32,10 @@ export function Footer() {
             },
             {
               title: "Legal",
-              links: [{ href: "/privacy", label: "Privacy Policy" }],
+              links: [
+                { href: "/privacy", label: "Privacy Policy" },
+                { href: "/terms", label: "Terms of Service" },
+              ],
             },
           ].map((col) => (
             <div key={col.title}>
