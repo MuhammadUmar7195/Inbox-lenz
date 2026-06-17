@@ -26,8 +26,12 @@ function parseMessageEl(el: Element, index: number): EmailMessage | null {
   const dateEl = el.querySelector(".g3");
   const bodyEl =
     el.querySelector(".a3s.aiL") ??
+    el.querySelector(".ii.gt div") ??
     el.querySelector(".ii.gt") ??
-    el.querySelector("[dir=ltr]");
+    el.querySelector("[dir=ltr]") ??
+    el.querySelector(".adP") ??
+    el.querySelector(".Am.Al.editable") ??
+    el.querySelector("div[data-message-id] > div > div");
 
   const from =
     fromEl?.getAttribute("email") ?? fromEl?.getAttribute("name") ?? text(fromEl);
@@ -36,12 +40,16 @@ function parseMessageEl(el: Element, index: number): EmailMessage | null {
   if (!from && !body) return null;
 
   return {
-    id: el.getAttribute("data-message-id") ?? `msg-${index}`,
+    id:
+      el.getAttribute("data-message-id") ??
+      el.getAttribute("data-legacy-message-id") ??
+      `msg-${index}`,
     from: from || "unknown",
     to: [],
     subject: getSubject(),
     body: body.slice(0, 8000),
     date: text(dateEl) || new Date().toISOString(),
+    isFromUser: fromEl?.classList.contains("go") ?? false,
   };
 }
 
@@ -55,11 +63,13 @@ export function parseGmailThread(): {
   const messageEls = [
     ...document.querySelectorAll(".gs"),
     ...document.querySelectorAll("[data-message-id]"),
+    ...document.querySelectorAll("[data-legacy-message-id]"),
+    ...document.querySelectorAll(".adn"),
   ].filter((el, i, arr) => arr.indexOf(el) === i);
 
   const messages = messageEls
     .map((el, i) => parseMessageEl(el, i))
-    .filter((m): m is EmailMessage => m !== null && m.body.length > 0);
+    .filter((m): m is EmailMessage => m !== null && m.body.length > 10);
 
   if (messages.length === 0) return null;
 

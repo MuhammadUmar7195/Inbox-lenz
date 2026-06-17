@@ -1,7 +1,7 @@
 {
   "name": "@inbox-lenz/extension",
   "displayName": "Inbox Lenz",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "description": "Turn email threads into actionable knowledge inside Gmail and Outlook",
   "scripts": {

@@ -43,6 +43,19 @@ function parseThread() {
   return parsed ? { ...parsed, provider } : null;
 }
 
+async function waitForParsedThread(
+  maxWaitMs = 3000,
+  intervalMs = 100,
+): Promise<ReturnType<typeof parseThread>> {
+  const deadline = Date.now() + maxWaitMs;
+  while (Date.now() < deadline) {
+    const result = parseThread();
+    if (result) return result;
+    await new Promise((r) => setTimeout(r, intervalMs));
+  }
+  return null;
+}
+
 function InboxLenzWidget() {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -103,10 +116,17 @@ function InboxLenzWidget() {
   const [cached, setCached] = useState(false);
 
   const runSummarize = useCallback(async (force = false) => {
-    const parsed = parseThread();
+    setLoading(true);
+    setError(null);
+    setOpen(true);
+
+    // Wait for Gmail/Outlook to finish rendering the email body (lazy-loaded DOM)
+    const parsed = await waitForParsedThread();
     if (!parsed) {
-      setError("Could not parse this email thread. Open a conversation first.");
-      setOpen(true);
+      setError(
+        "Could not read this email thread. Please click on an email conversation to open it, then try again.",
+      );
+      setLoading(false);
       return;
     }
 
@@ -116,13 +136,10 @@ function InboxLenzWidget() {
       if (local) {
         setInsight(local);
         setCached(true);
-        setOpen(true);
+        setLoading(false);
         return;
       }
     }
-
-    setLoading(true);
-    setError(null);
 
     try {
       const token = await getAuthToken();
@@ -151,10 +168,15 @@ function InboxLenzWidget() {
       // If queued, poll for status
       if (res.jobId) {
         let attempts = 0;
-        const maxAttempts = 30; // 60 seconds total
+        const maxAttempts = 60;
 
         while (attempts < maxAttempts) {
+          // Wait 1 second before polling
+          await new Promise((resolve) => setTimeout(resolve, 1000));
+          attempts++;
+
           const statusRes = await fetchThreadStatus(res.jobId);
+
           if (statusRes.status === "completed") {
             const finalRes = await apiProcessThread({
               threadId: parsed.threadId,
@@ -169,13 +191,14 @@ function InboxLenzWidget() {
               setOpen(true);
               return;
             }
+            // Job done but insight missing — shouldn't happen after our cache fix
+            throw new Error(
+              "Summarization completed but no insight was returned. Please try again.",
+            );
           } else if (statusRes.status === "failed") {
             throw new Error(statusRes.error ?? "Background summarization failed.");
           }
-
-          // Wait 2 seconds before next poll
-          await new Promise((resolve) => setTimeout(resolve, 2000));
-          attempts++;
+          // Otherwise still active/waiting — continue polling
         }
         throw new Error("Summarization timed out. Please try again.");
       }
