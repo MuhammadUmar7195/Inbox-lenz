@@ -149,23 +149,40 @@ export async function generateThreadInsight(
 
   for (const chunk of chunks) {
     const threadText = formatThreadForPrompt(chunk);
-    const res = await groq.chat.completions.create({
-      model: model,
-      temperature: 0.3,
-      response_format: { type: "json_object" },
-      messages: [
-        {
-          role: "system",
-          content: `You analyze email threads for Inbox Lenz. Extract semantic meaning, unresolved questions, action ownership, deadlines, and contradictions. Return JSON matching: ${INSIGHT_SCHEMA}`,
-        },
-        {
-          role: "user",
-          content: `Subject: ${subject}\n\nThread:\n${threadText}`,
-        },
-      ],
-    });
+    let raw = "{}";
+    let attempts = 0;
 
-    const raw = res.choices[0]?.message?.content ?? "{}";
+    while (attempts < 2) {
+      try {
+        const res = await groq.chat.completions.create({
+          model: model,
+          temperature: 0.3,
+          max_tokens: 1500,
+          response_format: { type: "json_object" },
+          messages: [
+            {
+              role: "system",
+              content: `You analyze email threads for Inbox Lenz. Extract semantic meaning, unresolved questions, action ownership, deadlines, and contradictions. Return JSON matching: ${INSIGHT_SCHEMA}`,
+            },
+            {
+              role: "user",
+              content: `Subject: ${subject}\n\nThread:\n${threadText}`,
+            },
+          ],
+        });
+        raw = res.choices[0]?.message?.content ?? "{}";
+        break;
+      } catch (err: any) {
+        attempts++;
+        console.error(`Chunk analysis attempt ${attempts} failed:`, err?.message);
+        if (attempts >= 2) {
+          raw = '{"tldr": "Chunk analysis failed due to AI timeout."}';
+        } else {
+          await new Promise((r) => setTimeout(r, 1000));
+        }
+      }
+    }
+
     try {
       const parsed = JSON.parse(raw) as Partial<ThreadInsight>;
       chunkSummaries.push(parsed.tldr ?? "");
