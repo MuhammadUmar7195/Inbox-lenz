@@ -41,9 +41,11 @@ export const summaryWorker = new Worker(
       const insight = await generateThreadInsight(threadId, subject, messages);
       await updateThreadWithInsight(userId, threadId, insight, messagesHash);
       console.log(`[Queue] Successfully processed summary for thread ${threadId}`);
-    } catch (error) {
+    } catch (error: any) {
       console.error(`[Queue] Failed to process thread ${threadId}:`, error);
-      throw error;
+      throw new Error(
+        "Our AI service encountered an issue while reading this thread. Please try again in a moment.",
+      );
     }
   },
   { connection },
