@@ -17,10 +17,14 @@ export function Navbar() {
 
   return (
     <header className="border-subtle sticky top-0 z-50 border-b bg-white/75 backdrop-blur-xl dark:bg-zinc-950/75">
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Logo />
+      <nav className="mx-auto grid h-16 max-w-7xl grid-cols-3 items-center px-4 sm:px-6">
+        {/* ── LEFT: Logo ── */}
+        <div className="flex items-center">
+          <Logo />
+        </div>
 
-        <div className="hidden items-center gap-8 md:flex">
+        {/* ── CENTER: Nav links ── */}
+        <div className="hidden items-center justify-center gap-8 md:flex">
           <Link
             href="/"
             className={`text-sm font-medium transition ${navLinkClass(pathname === "/")}`}
@@ -47,7 +51,8 @@ export function Navbar() {
           </Link>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        {/* ── RIGHT: Theme toggle + Auth ── */}
+        <div className="flex items-center justify-end gap-2 sm:gap-2.5">
           <ThemeToggle />
 
           <SignedOut>
