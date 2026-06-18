@@ -294,7 +294,10 @@ export default function ProductPage() {
         </div>
       </section>
 
-      <section className="border-subtle border-y bg-gray-50/60 py-24 dark:bg-zinc-900/30">
+      <section
+        id="how-it-works"
+        className="border-subtle border-y bg-gray-50/60 py-24 dark:bg-zinc-900/30"
+      >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand-600 dark:text-brand-400">

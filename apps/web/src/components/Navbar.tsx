@@ -38,6 +38,12 @@ export function Navbar() {
             Pricing
           </Link>
           <Link
+            href="/#how-it-works"
+            className={`text-sm font-medium transition ${navLinkClass(false)}`}
+          >
+            How it works
+          </Link>
+          <Link
             href="/faqs"
             className={`text-sm font-medium transition ${navLinkClass(pathname === "/faqs")}`}
           >
@@ -98,6 +104,12 @@ export function Navbar() {
           className={`whitespace-nowrap text-xs font-medium ${navLinkClass(pathname === "/pricing")}`}
         >
           Pricing
+        </Link>
+        <Link
+          href="/#how-it-works"
+          className={`whitespace-nowrap text-xs font-medium ${navLinkClass(false)}`}
+        >
+          How it works
         </Link>
         <Link
           href="/faqs"
