@@ -147,9 +147,9 @@ export default function ProductPage() {
             Why professionals lose hours every single day
           </h2>
           <p className="text-muted mt-5 text-lg leading-relaxed">
-            Email was supposed to make work easier. For a lot of people, especially in HR,
-            it became the opposite. The volume keeps growing and the useful stuff keeps
-            getting buried.
+            Email was supposed to make work easier. For a lot of people, especially busy
+            professionals, it became the opposite. The volume keeps growing and the useful
+            stuff keeps getting buried.
           </p>
         </div>
 
@@ -183,20 +183,19 @@ export default function ProductPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand-600 dark:text-brand-400">
-              Built for HR Teams
+              Built for Professionals
             </p>
             <h2 className="mt-4 font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-              Every HR workflow, faster
+              Supercharge your daily workflows
             </h2>
             <p className="text-muted mx-auto mt-5 max-w-xl text-lg leading-relaxed">
-              HR runs on email: recruiting, onboarding, employee queries, compliance.
-              Inbox Lenz handles the reading so your team can spend more time on the work
-              that actually needs a human.
+              Whether you are managing clients, projects, or research, Inbox Lenz handles
+              the reading so you can focus on execution.
             </p>
           </div>
 
-          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {data.hrUsecases.map((item) => {
+          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {data.usecases.map((item) => {
               const Icon = iconMap[item.icon];
               return (
                 <div
@@ -219,15 +218,14 @@ export default function ProductPage() {
             <div className="flex flex-col items-center gap-6 rounded-3xl bg-gradient-to-r from-brand-600 to-blue-500 px-8 py-12 text-center text-white sm:flex-row sm:text-left md:px-14">
               <div className="flex-1">
                 <p className="text-sm font-semibold uppercase tracking-widest opacity-80">
-                  HR Teams Love Inbox Lenz
+                  Professionals Love Inbox Lenz
                 </p>
                 <h3 className="mt-2 font-display text-2xl font-bold sm:text-3xl">
-                  Save 2 to 3 hours of email time every day
+                  Save hours of email time every single day
                 </h3>
                 <p className="mt-3 max-w-lg text-base opacity-85">
-                  Teams using Inbox Lenz report spending up to 70% less time in their
-                  inbox. That is real hours back every week for work that actually
-                  matters.
+                  Users report spending up to 70% less time in their inbox. Get real hours
+                  back every week for work that actually matters.
                 </p>
               </div>
               <div className="shrink-0">

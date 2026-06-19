@@ -24,41 +24,31 @@
     {
       "icon": "HiOutlineChartBar",
       "title": "Slow Decisions",
-      "desc": "HR teams spend nearly half their day just reading and replying to emails. That is time taken away from the people they are there to support.",
+      "desc": "Professionals spend nearly half their day just reading and replying to emails. That is time taken away from high-value tasks.",
       "stat": "40%",
-      "statLabel": "of HR's day in email"
+      "statLabel": "of workday in email"
     }
   ],
-  "hrUsecases": [
+  "usecases": [
     {
       "icon": "TbUserSearch",
-      "title": "Candidate Pipeline Management",
-      "desc": "Get a quick summary of recruiter feedback threads, pull out offer details, and draft follow-up emails in seconds instead of digging through replies."
+      "title": "Busy Executives & PMs",
+      "desc": "Quickly catch up on multi-party project threads without wading through greetings, signatures, and filler chat."
     },
     {
       "icon": "TbClipboardList",
-      "title": "Onboarding Coordination",
-      "desc": "Onboarding involves a lot of people and a lot of emails. Inbox Lenz shows you who owns what and what still needs to happen, without reading every message."
+      "title": "Customer Support & Sales",
+      "desc": "Understand complex historical conversations or handovers instantly to formulate precise, context-aware responses."
     },
     {
       "icon": "TbHeartHandshake",
-      "title": "Employee Relations",
-      "desc": "Employee conversations can be long and sensitive. Inbox Lenz picks out the key points so you walk into every meeting knowing exactly where things stand."
+      "title": "Freelancers & Agency Owners",
+      "desc": "Keep track of client feedback, deliverables, and outstanding action items across dozens of projects."
     },
     {
       "icon": "TbCoins",
-      "title": "Benefits and Payroll Queries",
-      "desc": "Stop re-reading old threads to answer the same questions. Inbox Lenz drafts replies based on what was already discussed, so you can respond and move on."
-    },
-    {
-      "icon": "TbCalendarTime",
-      "title": "Interview Scheduling",
-      "desc": "Scheduling across time zones creates a lot of back and forth. Get a clear recap of what is confirmed, what is pending, and where the conflicts are."
-    },
-    {
-      "icon": "TbReportAnalytics",
-      "title": "Performance Reviews",
-      "desc": "Long review threads often lose track of the decisions made. Inbox Lenz pulls out the key points so managers and HR are always on the same page."
+      "title": "Students & Researchers",
+      "desc": "Parse lengthy newsletters, study group threads, or administrative updates in seconds."
     }
   ],
   "features": [
@@ -93,23 +83,23 @@
   ],
   "testimonials": [
     {
-      "quote": "Our whole HR team used to spend the first hour of every morning just catching up on email. Now we are ready to go before 9. That time adds up to a lot over a month.",
+      "quote": "As a Project Manager, keeping up with multi-party project threads used to eat hours. Now I get a TLDR instantly and assign tasks in seconds.",
       "name": "Sarah M.",
-      "role": "Head of People, Series B Startup",
+      "role": "Lead PM, Tech Startup",
       "avatar": "SM",
       "color": "from-violet-500 to-purple-600"
     },
     {
-      "quote": "I stopped re-reading threads. I open the summary, see what needs doing, and move on. It probably saves me 45 minutes a day without me even noticing anymore.",
+      "quote": "Inbox Lenz helps me parse dozens of client feedback emails daily. I see deliverables and due dates at a glance. My agency runs way smoother now.",
       "name": "James K.",
-      "role": "Senior Recruiter, Tech Company",
+      "role": "Founder, Pixel Craft Agency",
       "avatar": "JK",
       "color": "from-blue-500 to-cyan-600"
     },
     {
-      "quote": "We get over 200 candidate emails a week. Inbox Lenz makes it feel manageable. Our response times dropped by 60% and the team is much less stressed about it.",
+      "quote": "Handling support handovers is usually messy. Inbox Lenz summarizes the conversation history instantly, so we write precise answers faster.",
       "name": "Priya R.",
-      "role": "HR Manager, Global Agency",
+      "role": "Customer Experience Director",
       "avatar": "PR",
       "color": "from-emerald-500 to-teal-600"
     }

@@ -11,7 +11,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Inbox Lenz — AI email thread summaries",
+    default: "Inbox Lenz: AI email thread summaries",
     template: "%s | Inbox Lenz",
   },
   description: SITE.tagline,

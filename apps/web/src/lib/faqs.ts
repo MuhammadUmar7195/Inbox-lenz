@@ -4,7 +4,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "What is Inbox Lenz?",
     answer:
-      "Inbox Lenz is a Chrome extension that summarizes Gmail and Outlook email threads with AI—surfacing TLDRs, action items, contradictions, and smart reply drafts in under 30 seconds.",
+      "Inbox Lenz is a Chrome extension that summarizes Gmail and Outlook email threads with AI, surfacing TLDRs, action items, contradictions, and smart reply drafts in under 30 seconds.",
   },
   {
     question: "How does the free plan work?",

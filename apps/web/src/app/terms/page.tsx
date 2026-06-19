@@ -253,9 +253,9 @@ export default function TermsPage() {
                 8. Intellectual Property
               </h2>
               <p>
-                All content, branding, software, and technology comprising the Service —
-                including the website, browser extension code, UI designs, and AI prompts
-                — are the exclusive intellectual property of {SITE.name} and are protected
+                All content, branding, software, and technology comprising the Service,
+                including the website, browser extension code, UI designs, and AI prompts,
+                are the exclusive intellectual property of {SITE.name} and are protected
                 by applicable copyright, trademark, and intellectual property laws.
               </p>
               <p>
@@ -306,7 +306,7 @@ export default function TermsPage() {
                 To the maximum extent permitted by applicable law, {SITE.name} and its
                 founders, employees, and affiliates shall not be liable for any indirect,
                 incidental, consequential, special, or punitive damages arising from your
-                use of or inability to use the Service — including but not limited to loss
+                use of or inability to use the Service, including but not limited to loss
                 of data, revenue, or business opportunities.
               </p>
               <p>
