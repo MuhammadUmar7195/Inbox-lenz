@@ -260,7 +260,7 @@ function InboxLenzWidget() {
       {open && (
         <div
           id={PANEL_ID}
-          className="fixed bottom-20 right-6 z-[99998] w-[380px] overflow-hidden rounded-xl border border-gray-200 bg-white shadow-2xl"
+          className="fixed bottom-20 right-6 z-[99998] w-[380px] overflow-hidden rounded-[20px] border border-zinc-200/80 bg-white shadow-2xl"
         >
           {insight ? (
             <InsightPanel
@@ -273,7 +273,7 @@ function InboxLenzWidget() {
               onClose={() => setOpen(false)}
             />
           ) : (
-            <div className="p-4 text-sm text-gray-600">
+            <div className="p-3 text-sm text-gray-600">
               {loading ? "Analyzing thread…" : (error ?? "No insight yet.")}
             </div>
           )}

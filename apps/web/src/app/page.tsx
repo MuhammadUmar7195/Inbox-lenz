@@ -97,7 +97,12 @@ export default function ProductPage() {
                 Start free, 15 summaries a week
                 <FiArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
-              <Link href="https://chromewebstore.google.com/search/inboxlenz" target="_blank" rel="noopener noreferrer" className="btn-secondary !px-7 !py-3.5 text-base">
+              <Link
+                href="https://chromewebstore.google.com/search/inboxlenz"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary !px-7 !py-3.5 text-base"
+              >
                 Download Extension
               </Link>
             </div>

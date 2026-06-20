@@ -67,12 +67,18 @@ function IndexPopup() {
   const webUrl = getWebUrl();
 
   return (
-    <div className="inbox-lenz-container flex h-[580px] w-[360px] flex-col p-4 text-sm text-gray-900">
-      <header className="mb-4 flex flex-none items-center gap-2">
-        <img src={logoUrl} alt="" className="h-9 w-9 rounded-lg shadow-sm" />
+    <div className="inbox-lenz-container flex h-[580px] w-[360px] flex-col bg-white p-5 text-sm text-zinc-900">
+      <header className="mb-4 flex flex-none items-center gap-3">
+        <img
+          src={logoUrl}
+          alt=""
+          className="h-9 w-9 rounded-xl shadow-sm ring-1 ring-zinc-200"
+        />
         <div>
-          <h1 className="font-heading text-lg leading-tight text-black">Inbox Lenz</h1>
-          <p className="text-xs text-gray-500">
+          <h1 className="font-heading text-sm font-extrabold leading-tight text-zinc-900">
+            Inbox Lenz
+          </h1>
+          <p className="text-[11px] font-semibold text-zinc-500">
             Understand email threads in under 30 seconds
           </p>
         </div>
@@ -81,22 +87,22 @@ function IndexPopup() {
       <div className="flex min-h-0 flex-1 flex-col">
         {!hasToken ? (
           <>
-            <section className="mb-4 flex-none rounded-lg border border-brand-100 bg-brand-50 p-4">
-              <p className="text-sm font-medium leading-relaxed text-gray-700">
+            <section className="mb-4 flex-none rounded-2xl border border-brand-100 bg-brand-50/50 p-4 shadow-sm">
+              <p className="text-xs font-semibold leading-relaxed text-zinc-600">
                 Sign in on the website to use free summaries and sync your account.
               </p>
-              <div className="mt-3 flex gap-2">
+              <div className="mt-3.5 flex gap-2.5">
                 <button
                   type="button"
                   onClick={() => openWeb("/sign-in")}
-                  className="flex-1 rounded-md border border-brand-200 bg-white py-2 text-xs font-semibold text-brand-700 hover:bg-brand-50"
+                  className="flex-1 rounded-xl border border-brand-200 bg-white py-2 text-xs font-bold text-brand-700 shadow-sm transition-colors hover:bg-brand-50"
                 >
                   Sign in
                 </button>
                 <button
                   type="button"
                   onClick={() => openWeb("/sign-up")}
-                  className="flex-1 rounded-md bg-brand-600 py-2 text-xs font-semibold text-white hover:bg-brand-700"
+                  className="flex-1 rounded-xl bg-brand-600 py-2 text-xs font-bold text-white shadow-md shadow-brand-600/10 transition-all hover:bg-brand-700 active:scale-[0.98]"
                 >
                   Sign up
                 </button>
@@ -108,10 +114,10 @@ function IndexPopup() {
                 <img
                   src={productImage}
                   alt="Inbox Lenz Preview"
-                  className="max-h-full w-full rounded-lg border border-gray-100 object-contain shadow-sm"
+                  className="border-zinc-150 max-h-full w-full rounded-2xl border object-contain shadow-md"
                 />
               </div>
-              <p className="mt-3 max-w-[280px] text-center text-xs font-medium leading-relaxed text-gray-500">
+              <p className="mt-3.5 max-w-[280px] text-center text-xs font-bold leading-relaxed text-zinc-500">
                 Join 1,000+ smart professionals saving 2 hours every week.
               </p>
             </div>
@@ -119,15 +125,15 @@ function IndexPopup() {
         ) : (
           <>
             {error && (
-              <p className="mb-3 flex-none rounded-md bg-red-50 px-2 py-1.5 text-xs text-red-700">
+              <p className="mb-3 flex-none rounded-xl border border-red-100 bg-red-50/80 px-3 py-2 text-xs leading-relaxed text-red-700">
                 {error}
               </p>
             )}
 
             {profile && (
-              <section className="mb-4 flex-none rounded-xl border border-brand-100 bg-brand-50/50 px-3 py-2.5">
-                <p className="text-xs font-medium text-gray-600">{profile.email}</p>
-                <p className="mt-0.5 text-xs font-bold text-brand-700">
+              <section className="mb-4 flex flex-none flex-col gap-1 rounded-2xl border border-brand-100 bg-brand-50/50 p-4 shadow-sm">
+                <p className="text-xs font-bold text-zinc-500">{profile.email}</p>
+                <p className="mt-0.5 text-xs font-extrabold text-brand-700">
                   Plan: {profile.plan}
                   {profile.plan === "free"
                     ? ` · ${profile.summariesThisWeek}/${profile.summariesLimit} summaries this week`
@@ -137,7 +143,7 @@ function IndexPopup() {
                   <button
                     type="button"
                     onClick={() => openWeb("/checkout")}
-                    className="mt-2.5 w-full rounded-lg bg-brand-600 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-700"
+                    className="mt-3 w-full rounded-xl bg-brand-600 py-2 text-xs font-bold text-white shadow-md shadow-brand-600/15 transition-all hover:bg-brand-700"
                   >
                     Upgrade to Pro
                   </button>
@@ -145,12 +151,12 @@ function IndexPopup() {
               </section>
             )}
 
-            <section className="mb-4 flex-none">
+            <section className="mb-3 flex-none">
               <button
                 type="button"
                 onClick={() => void summarizeActiveTab()}
                 disabled={!hasToken}
-                className="w-full rounded-lg bg-brand-600 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-700 disabled:opacity-50"
+                className="w-full rounded-xl bg-gradient-to-r from-brand-600 to-blue-500 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-md shadow-brand-600/20 transition-all hover:from-brand-500 hover:to-blue-400 hover:shadow-lg active:scale-[0.98] disabled:opacity-50"
               >
                 Summarize open thread
               </button>
@@ -159,7 +165,7 @@ function IndexPopup() {
             <button
               type="button"
               onClick={() => void loadData()}
-              className="mb-4 w-full flex-none rounded-lg border border-gray-200 py-1.5 text-xs font-semibold text-gray-600 transition hover:bg-gray-50"
+              className="mb-4 w-full flex-none rounded-xl border border-zinc-200 bg-white py-2 text-xs font-bold text-zinc-500 shadow-sm transition hover:bg-zinc-50"
             >
               Refresh account
             </button>
@@ -168,7 +174,7 @@ function IndexPopup() {
 
         {hasToken && (
           <section className="flex min-h-0 flex-1 flex-col">
-            <h2 className="mb-2 flex-none text-[11px] font-bold uppercase tracking-wider text-black">
+            <h2 className="mb-2 flex-none text-[10px] font-extrabold uppercase tracking-[0.15em] text-brand-600">
               History
             </h2>
             <HistoryPanel items={history} loading={loading} />
@@ -176,13 +182,13 @@ function IndexPopup() {
         )}
       </div>
 
-      <footer className="mt-4 flex-none border-t border-gray-100 pt-3 text-[10px] font-medium text-gray-400">
+      <footer className="mt-4 flex-none border-t border-zinc-100 pt-3 text-[10px] font-semibold text-zinc-400">
         <div className="flex items-center justify-between">
           <span>Auth at {webUrl.replace(/^https?:\/\//, "")}</span>
           {hasToken && (
             <button
               onClick={() => openWeb("/")}
-              className="font-bold text-brand-600 hover:underline"
+              className="font-bold text-brand-600 transition-colors hover:text-brand-700"
             >
               Sign out from website
             </button>
