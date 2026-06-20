@@ -1,8 +1,4 @@
 import { rateLimit } from "express-rate-limit";
-import { RedisStore } from "rate-limit-redis";
-import { getRedis } from "../services/cache.js";
-
-const redisClient = getRedis();
 
 /**
  * Global rate limiter: Applies to all API endpoints.
@@ -17,13 +13,6 @@ export const globalLimiter = rateLimit({
     error: "Too many requests",
     message: "Please slow down. You are being rate limited.",
   },
-  store: redisClient
-    ? new RedisStore({
-        // @ts-expect-error - ioredis type mismatch in rate-limit-redis
-        sendCommand: (...args: string[]) => redisClient.call(...args),
-        prefix: "rl:global:",
-      })
-    : undefined,
 });
 
 /**
@@ -42,13 +31,6 @@ export const processLimiter = rateLimit({
     error: "Processing limit exceeded",
     message: "You have reached your hourly limit for thread summaries.",
   },
-  store: redisClient
-    ? new RedisStore({
-        // @ts-expect-error - ioredis type mismatch in rate-limit-redis
-        sendCommand: (...args: string[]) => redisClient.call(...args),
-        prefix: "rl:process:",
-      })
-    : undefined,
   keyGenerator: (req) => {
     // If we have a user from auth middleware, use their ID, otherwise fall back to IP
     return (req as any).inboxUser?.id ?? req.ip ?? "anonymous";

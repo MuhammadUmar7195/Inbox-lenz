@@ -18,6 +18,10 @@ const groq = config.groqApiKey
   ? new OpenAI({
       apiKey: config.groqApiKey,
       baseURL: "https://api.groq.com/openai/v1",
+      defaultHeaders: {
+        "Accept-Encoding": "identity",
+      },
+      timeout: 60000,
     })
   : null;
 
