@@ -325,6 +325,7 @@ export default function ProductPage() {
         </div>
       </section>
 
+      {/* 
       <section className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand-600 dark:text-brand-400">
@@ -366,6 +367,7 @@ export default function ProductPage() {
           ))}
         </div>
       </section>
+      */}
 
       <section className="border-subtle border-t bg-gray-50/50 py-24 dark:bg-zinc-900/30">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
