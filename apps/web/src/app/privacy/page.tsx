@@ -1,4 +1,12 @@
 import { PageHeader } from "@/components/PageHeader";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { SITE } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -179,38 +187,54 @@ export default function PrivacyPage() {
                 We do not sell, rent, or trade your personal data. We only share data with
                 trustworthy third-party sub-processors essential to operating our SaaS:
               </p>
-              <div className="overflow-x-auto">
-                <table className="mt-2 w-full border-collapse text-left text-sm">
-                  <thead>
-                    <tr className="border-subtle border-b">
-                      <th className="py-2 font-semibold">Service Partner</th>
-                      <th className="py-2 font-semibold">Purpose</th>
-                      <th className="py-2 font-semibold">Data Handled</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-subtle/40 divide-y">
-                    <tr>
-                      <td className="py-2 font-medium">Clerk</td>
-                      <td className="py-2">User Authentication & Profile</td>
-                      <td className="py-2">Email, Name, Auth tokens</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2 font-medium">Lemon Squeezy</td>
-                      <td className="py-2">Billing & Subscription Management</td>
-                      <td className="py-2">Billing info, Payment status</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2 font-medium">LLM Providers (API)</td>
-                      <td className="py-2">AI Summarization & Drafts</td>
-                      <td className="py-2">Transient email content (zero-retention)</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2 font-medium">Vercel / Hosting</td>
-                      <td className="py-2">Web Application Hosting</td>
-                      <td className="py-2">Encrypted backend traffic</td>
-                    </tr>
-                  </tbody>
-                </table>
+              <div className="mt-4 overflow-hidden rounded-xl border border-zinc-200/80 bg-white/50 dark:border-zinc-800/80 dark:bg-zinc-950/20">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead className="w-[180px]">Service Partner</TableHead>
+                      <TableHead>Purpose</TableHead>
+                      <TableHead>Data Handled</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-semibold text-zinc-900 dark:text-zinc-100">
+                        Clerk
+                      </TableCell>
+                      <TableCell>User Authentication & Profile</TableCell>
+                      <TableCell className="text-zinc-600 dark:text-zinc-400">
+                        Email, Name, Auth tokens
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-semibold text-zinc-900 dark:text-zinc-100">
+                        Lemon Squeezy
+                      </TableCell>
+                      <TableCell>Billing & Subscription Management</TableCell>
+                      <TableCell className="text-zinc-600 dark:text-zinc-400">
+                        Billing info, Payment status
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-semibold text-zinc-900 dark:text-zinc-100">
+                        LLM Providers (API)
+                      </TableCell>
+                      <TableCell>AI Summarization & Drafts</TableCell>
+                      <TableCell className="text-zinc-600 dark:text-zinc-400">
+                        Transient email content (zero-retention)
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-semibold text-zinc-900 dark:text-zinc-100">
+                        Vercel / Hosting
+                      </TableCell>
+                      <TableCell>Web Application Hosting</TableCell>
+                      <TableCell className="text-zinc-600 dark:text-zinc-400">
+                        Encrypted backend traffic
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
               </div>
             </section>
 
