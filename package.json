@@ -12,6 +12,7 @@
     "db:generate": "pnpm --filter @inbox-lenz/backend db:generate",
     "db:migrate": "pnpm --filter @inbox-lenz/backend db:migrate",
     "db:push": "pnpm --filter @inbox-lenz/backend db:push",
+    "cleanup": "pnpm --filter @inbox-lenz/backend cleanup:prod",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "version:patch": "pnpm -r version patch && pnpm install --no-frozen-lockfile",

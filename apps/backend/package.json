@@ -11,12 +11,14 @@
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
-    "cleanup": "tsx src/scripts/cleanup.ts"
+    "cleanup": "tsx src/scripts/cleanup.ts",
+    "cleanup:prod": "node dist/src/scripts/cleanup.js"
   },
   "dependencies": {
     "@clerk/express": "^1.4.9",
     "@inbox-lenz/shared": "workspace:*",
     "@lemonsqueezy/lemonsqueezy.js": "^4.0.0",
+    "@types/node": "^22.19.19",
     "cors": "^2.8.5",
     "dotenv": "^16.5.0",
     "drizzle-orm": "^0.43.1",
@@ -25,6 +27,7 @@
     "helmet": "^8.2.0",
     "openai": "^4.98.0",
     "postgres": "^3.4.5",
+    "redis": "^4.7.0",
     "svix": "^1.95.1",
     "zod": "^3.24.4"
   },

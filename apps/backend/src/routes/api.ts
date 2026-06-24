@@ -12,6 +12,7 @@ import {
   getUserProfile,
   processThread,
 } from "../services/thread-service.js";
+import { releaseSummarySlot } from "../services/usage.js";
 
 const processSchema = z.object({
   threadId: z.string().min(1),
@@ -57,6 +58,8 @@ apiRouter.post("/threads/process", processLimiter, async (req: AuthedRequest, re
     return;
   }
 
+  let slotReserved = false;
+
   try {
     const result = await processThread(req.inboxUser!, parsed.data);
 
@@ -66,11 +69,14 @@ apiRouter.post("/threads/process", processLimiter, async (req: AuthedRequest, re
       return;
     }
 
+    slotReserved = true;
+
     // Otherwise, queue the job for background processing
     const job = await summaryQueue.add(`summary:${req.inboxUser!.id}`, {
       userId: req.inboxUser!.id,
       threadId: parsed.data.threadId,
       subject: parsed.data.subject,
+      provider: parsed.data.provider,
       messages: parsed.data.messages,
       messagesHash: result.messagesHash,
     });
@@ -88,17 +94,22 @@ apiRouter.post("/threads/process", processLimiter, async (req: AuthedRequest, re
       });
       return;
     }
+
+    if (req.inboxUser?.plan === "free" && slotReserved) {
+      await releaseSummarySlot(req.inboxUser.id, req.inboxUser.plan).catch(() => {});
+    }
+
     throw e;
   }
 });
 
-apiRouter.get("/threads/status/:jobId", async (req, res) => {
+apiRouter.get("/threads/status/:jobId", async (req: AuthedRequest, res) => {
   const { jobId } = req.params;
   if (!jobId || typeof jobId !== "string") {
     res.status(400).json({ error: "Invalid jobId" });
     return;
   }
-  const job = await summaryQueue.getJob(jobId);
+  const job = await summaryQueue.getJob(jobId, req.inboxUser!.id);
 
   if (!job) {
     res.status(404).json({ error: "Job not found" });

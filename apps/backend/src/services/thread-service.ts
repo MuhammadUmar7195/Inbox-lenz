@@ -1,35 +1,22 @@
 import {
-  FREE_WEEKLY_SUMMARY_LIMIT,
   type HistoryEntry,
   type ProcessThreadRequest,
   type ProcessThreadResponse,
   type ThreadInsight,
   type UserProfile,
+  FREE_WEEKLY_SUMMARY_LIMIT,
 } from "@inbox-lenz/shared";
-import { and, desc, eq, gte, inArray, lte, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, lte } from "drizzle-orm";
 import { db } from "../db/index.js";
-import { emailThreads, threadSummaries, usageDaily, users } from "../db/schema.js";
+import { emailThreads, threadSummaries, users } from "../db/schema.js";
 import { cacheGet, cacheSet } from "./cache.js";
 import { hashMessages } from "./email-parser.js";
-
-function todayUtc(): string {
-  return new Date().toISOString().slice(0, 10);
-}
-
-/** Monday–Sunday week boundaries in UTC (YYYY-MM-DD). */
-function currentWeekRangeUtc(): { start: string; end: string } {
-  const now = new Date();
-  const day = now.getUTCDay();
-  const daysFromMonday = day === 0 ? 6 : day - 1;
-  const monday = new Date(now);
-  monday.setUTCDate(now.getUTCDate() - daysFromMonday);
-  const sunday = new Date(monday);
-  sunday.setUTCDate(monday.getUTCDate() + 6);
-  return {
-    start: monday.toISOString().slice(0, 10),
-    end: sunday.toISOString().slice(0, 10),
-  };
-}
+import {
+  ensureCurrentUsagePeriod,
+  getSummariesThisWeek,
+  reserveSummarySlot,
+  summariesRemainingForFree,
+} from "./usage.js";
 
 export async function ensureUser(
   clerkId: string,
@@ -46,42 +33,10 @@ export async function ensureUser(
   return created;
 }
 
-async function getSummariesThisWeek(userId: string): Promise<number> {
-  const { start, end } = currentWeekRangeUtc();
-  const rows = await db
-    .select({ summaryCount: usageDaily.summaryCount })
-    .from(usageDaily)
-    .where(
-      and(
-        eq(usageDaily.userId, userId),
-        gte(usageDaily.date, start),
-        lte(usageDaily.date, end),
-      ),
-    );
-  return rows.reduce((sum, row) => sum + row.summaryCount, 0);
-}
-
-async function incrementUsage(userId: string): Promise<number> {
-  const date = todayUtc();
-  const [row] = await db
-    .insert(usageDaily)
-    .values({ userId, date, summaryCount: 1 })
-    .onConflictDoUpdate({
-      target: [usageDaily.userId, usageDaily.date],
-      set: { summaryCount: sql`${usageDaily.summaryCount} + 1` },
-    })
-    .returning();
-  return row.summaryCount;
-}
-
-function summariesRemainingForFree(used: number): number {
-  return Math.max(0, FREE_WEEKLY_SUMMARY_LIMIT - used);
-}
-
 export async function getUserProfile(
   user: typeof users.$inferSelect,
 ): Promise<UserProfile> {
-  const count = await getSummariesThisWeek(user.id);
+  const count = await getSummariesThisWeek(user.id, user.plan);
   return {
     id: user.id,
     email: user.email,
@@ -91,6 +46,47 @@ export async function getUserProfile(
   };
 }
 
+export async function ensureThreadRecord(
+  userId: string,
+  externalThreadId: string,
+  subject: string,
+  provider: "gmail" | "outlook",
+  messageCount: number,
+): Promise<typeof emailThreads.$inferSelect> {
+  const [existing] = await db
+    .select()
+    .from(emailThreads)
+    .where(
+      and(
+        eq(emailThreads.userId, userId),
+        eq(emailThreads.externalThreadId, externalThreadId),
+        eq(emailThreads.provider, provider),
+      ),
+    )
+    .limit(1);
+
+  if (existing) {
+    await db
+      .update(emailThreads)
+      .set({ subject, messageCount, updatedAt: new Date() })
+      .where(eq(emailThreads.id, existing.id));
+    return existing;
+  }
+
+  const [created] = await db
+    .insert(emailThreads)
+    .values({
+      userId,
+      externalThreadId,
+      subject,
+      provider,
+      messageCount,
+    })
+    .returning();
+
+  return created;
+}
+
 export async function updateThreadWithInsight(
   userId: string,
   externalThreadId: string,
@@ -98,7 +94,9 @@ export async function updateThreadWithInsight(
   messagesHash: string,
 ): Promise<void> {
   const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
-  if (!user) return;
+  if (!user) {
+    throw new Error("USER_NOT_FOUND");
+  }
 
   const [thread] = await db
     .select()
@@ -111,7 +109,9 @@ export async function updateThreadWithInsight(
     )
     .limit(1);
 
-  if (!thread) return;
+  if (!thread) {
+    throw new Error("THREAD_NOT_FOUND");
+  }
 
   await db.insert(threadSummaries).values({
     threadId: thread.id,
@@ -126,9 +126,8 @@ export async function updateThreadWithInsight(
     rawMessagesHash: messagesHash,
   });
 
-  if (user.plan === "free") {
-    await incrementUsage(userId);
-  }
+  const cacheKey = `insight:${userId}:${thread.provider}:${externalThreadId}:${messagesHash}`;
+  await cacheSet(cacheKey, insight);
 }
 
 export async function processThread(
@@ -140,7 +139,7 @@ export async function processThread(
 
   const cachedInsight = await cacheGet<ThreadInsight>(cacheKey);
   if (cachedInsight) {
-    const count = await getSummariesThisWeek(user.id);
+    const count = await getSummariesThisWeek(user.id, user.plan);
     return {
       insight: cachedInsight,
       cached: true,
@@ -149,7 +148,19 @@ export async function processThread(
     };
   }
 
-  const [existingThread] = await db
+  if (user.plan === "free") {
+    await ensureCurrentUsagePeriod(user.id, user.plan);
+  }
+
+  await ensureThreadRecord(
+    user.id,
+    body.threadId,
+    body.subject,
+    body.provider,
+    body.messages.length,
+  );
+
+  const [dbThread] = await db
     .select()
     .from(emailThreads)
     .where(
@@ -161,29 +172,8 @@ export async function processThread(
     )
     .limit(1);
 
-  let dbThread = existingThread;
-
   if (!dbThread) {
-    const [created] = await db
-      .insert(emailThreads)
-      .values({
-        userId: user.id,
-        externalThreadId: body.threadId,
-        subject: body.subject,
-        provider: body.provider,
-        messageCount: body.messages.length,
-      })
-      .returning();
-    dbThread = created;
-  } else {
-    await db
-      .update(emailThreads)
-      .set({
-        subject: body.subject,
-        messageCount: body.messages.length,
-        updatedAt: new Date(),
-      })
-      .where(eq(emailThreads.id, dbThread.id));
+    throw new Error("THREAD_PREP_FAILED");
   }
 
   const [existingSummary] = await db
@@ -201,7 +191,7 @@ export async function processThread(
   if (existingSummary) {
     const insight = summaryRowToInsight(body.threadId, existingSummary);
     await cacheSet(cacheKey, insight);
-    const count = await getSummariesThisWeek(user.id);
+    const count = await getSummariesThisWeek(user.id, user.plan);
     return {
       insight,
       cached: true,
@@ -210,18 +200,13 @@ export async function processThread(
     };
   }
 
-  if (user.plan === "free") {
-    const used = await getSummariesThisWeek(user.id);
-    if (used >= FREE_WEEKLY_SUMMARY_LIMIT) {
-      throw new Error("WEEKLY_LIMIT_REACHED");
-    }
-  }
+  const usedAfterReserve = await reserveSummarySlot(user.id, user.plan);
 
-  const count = await getSummariesThisWeek(user.id);
   return {
-    insight: null as any,
+    insight: null,
     cached: false,
-    summariesRemaining: user.plan === "pro" ? null : summariesRemainingForFree(count),
+    summariesRemaining:
+      user.plan === "pro" ? null : summariesRemainingForFree(usedAfterReserve),
     messagesHash,
   };
 }

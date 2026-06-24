@@ -6,6 +6,7 @@ import { clerk } from "./middleware/auth.js";
 import { globalLimiter } from "./middleware/rate-limiter.js";
 import { apiRouter } from "./routes/api.js";
 import { webhooksRouter } from "./routes/webhooks.js";
+import { startSummaryWorker, stopSummaryWorker } from "./services/queue.js";
 
 const app = express();
 
@@ -22,23 +23,22 @@ app.use(
     origin: (origin, callback) => {
       if (!origin) return callback(null, true);
 
-      const allowedOrigins = config.corsOrigin.split(",");
-      const isDev = process.env.NODE_ENV !== "production";
-
-      if (config.corsOrigin === "*") {
-        if (isDev) {
-          return callback(null, true);
-        } else {
-          return callback(null, false);
-        }
-      }
-
       if (
-        allowedOrigins.includes(origin) ||
         origin.startsWith("chrome-extension://") ||
         origin === "https://mail.google.com" ||
         origin.startsWith("https://outlook.")
       ) {
+        return callback(null, true);
+      }
+
+      const allowedOrigins = config.corsOrigin.split(",").map((o) => o.trim());
+      const isDev = process.env.NODE_ENV !== "production";
+
+      if (config.corsOrigin === "*") {
+        return callback(null, isDev);
+      }
+
+      if (allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
 
@@ -74,6 +74,16 @@ app.use(
   },
 );
 
-app.listen(config.port, () => {
+const server = app.listen(config.port, () => {
   console.log(`Inbox Lenz API listening on http://localhost:${config.port}`);
+  startSummaryWorker();
 });
+
+function shutdown(signal: string) {
+  console.log(`[Server] ${signal} received, shutting down`);
+  stopSummaryWorker();
+  server.close(() => process.exit(0));
+}
+
+process.on("SIGTERM", () => shutdown("SIGTERM"));
+process.on("SIGINT", () => shutdown("SIGINT"));

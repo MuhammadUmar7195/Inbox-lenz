@@ -1,5 +1,8 @@
 import type { ActionItem, Contradiction, ReplyDraft } from "@inbox-lenz/shared";
+import { sql } from "drizzle-orm";
 import {
+  check,
+  date,
   index,
   integer,
   jsonb,
@@ -13,6 +16,12 @@ import {
 
 export const planEnum = pgEnum("plan", ["free", "pro"]);
 export const providerEnum = pgEnum("provider", ["gmail", "outlook"]);
+export const jobStatusEnum = pgEnum("job_status", [
+  "pending",
+  "processing",
+  "completed",
+  "failed",
+]);
 
 export const users = pgTable("users", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -45,6 +54,7 @@ export const emailThreads = pgTable(
       t.externalThreadId,
       t.provider,
     ),
+    index("email_threads_user_id_idx").on(t.userId),
   ],
 );
 
@@ -75,15 +85,62 @@ export const threadSummaries = pgTable(
   (t) => [index("thread_summaries_thread_id_idx").on(t.threadId)],
 );
 
-export const usageDaily = pgTable(
-  "usage_daily",
+// One row per user per ISO week (Monday UTC). Replaces daily aggregation.
+export const usagePeriods = pgTable(
+  "usage_periods",
   {
     id: uuid("id").primaryKey().defaultRandom(),
     userId: uuid("user_id")
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
-    date: text("date").notNull(),
+    weekStart: date("week_start").notNull(),
     summaryCount: integer("summary_count").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [uniqueIndex("usage_daily_user_date_idx").on(t.userId, t.date)],
+  (t) => [
+    uniqueIndex("usage_periods_user_week_idx").on(t.userId, t.weekStart),
+    index("usage_periods_week_start_idx").on(t.weekStart),
+    check("usage_periods_count_nonneg", sql`${t.summaryCount} >= 0`),
+  ],
+);
+
+export type SummaryJobPayload = {
+  threadId: string;
+  subject: string;
+  provider: "gmail" | "outlook";
+  messages: Array<{
+    id: string;
+    from: string;
+    to: string[];
+    subject: string;
+    body: string;
+    date: string;
+    isFromUser?: boolean;
+  }>;
+  messagesHash: string;
+};
+
+// Durable job queue backed by PostgreSQL (survives restarts, scales horizontally).
+export const summaryJobs = pgTable(
+  "summary_jobs",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    status: jobStatusEnum("status").notNull().default("pending"),
+    payload: jsonb("payload").$type<SummaryJobPayload>().notNull(),
+    attempts: integer("attempts").notNull().default(0),
+    maxAttempts: integer("max_attempts").notNull().default(3),
+    failedReason: text("failed_reason"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    startedAt: timestamp("started_at", { withTimezone: true }),
+    completedAt: timestamp("completed_at", { withTimezone: true }),
+  },
+  (t) => [
+    index("summary_jobs_status_created_idx").on(t.status, t.createdAt),
+    index("summary_jobs_user_id_idx").on(t.userId),
+    check("summary_jobs_attempts_nonneg", sql`${t.attempts} >= 0`),
+  ],
 );

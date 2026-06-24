@@ -46,9 +46,11 @@ export type ProcessThreadRequest = {
 };
 
 export type ProcessThreadResponse = {
-  insight: ThreadInsight;
+  insight: ThreadInsight | null;
   cached: boolean;
   summariesRemaining: number | null;
+  jobId?: string;
+  status?: "queued";
 };
 
 export type HistoryEntry = {

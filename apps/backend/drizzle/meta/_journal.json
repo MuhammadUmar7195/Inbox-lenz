@@ -8,6 +8,13 @@
       "when": 1781368755795,
       "tag": "0000_faulty_grim_reaper",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1782281165169,
+      "tag": "0001_slow_celestials",
+      "breakpoints": true
     }
   ]
 }
