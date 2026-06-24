@@ -1,9 +1,9 @@
 {
   "name": "@inbox-lenz/extension",
-  "displayName": "Inbox Lenz",
-  "version": "1.0.4",
+  "displayName": "Inbox Lenz - AI Email Summarizer",
+  "version": "1.0.5",
   "private": true,
-  "description": "Turn email threads into actionable knowledge inside Gmail and Outlook",
+  "description": "Summarize long email threads, generate smart replies, and extract action items instantly in Gmail and Outlook.",
   "scripts": {
     "dev": "plasmo dev",
     "build": "plasmo build",

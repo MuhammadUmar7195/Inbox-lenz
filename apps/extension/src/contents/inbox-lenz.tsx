@@ -260,7 +260,7 @@ function InboxLenzWidget() {
       {open && (
         <div
           id={PANEL_ID}
-          className="fixed bottom-20 right-6 z-[99998] w-[380px] overflow-hidden rounded-[20px] border border-zinc-200/80 bg-white shadow-2xl"
+          className="fixed bottom-20 right-6 z-[99998] flex max-h-[calc(100vh-120px)] w-[380px] flex-col overflow-hidden rounded-[20px] border border-zinc-200/80 bg-white shadow-2xl"
         >
           {insight ? (
             <InsightPanel

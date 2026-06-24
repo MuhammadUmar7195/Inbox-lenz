@@ -30,9 +30,9 @@ export function InsightPanel({
   };
 
   return (
-    <div className="inbox-lenz-panel bg-white text-sm text-zinc-900">
+    <div className="inbox-lenz-panel flex h-full min-h-0 flex-col bg-white text-sm text-zinc-900">
       {/* ── HEADER ── */}
-      <header className="flex items-center justify-between border-b border-zinc-100/80 bg-zinc-50/50 px-5 py-4">
+      <header className="flex shrink-0 items-center justify-between border-b border-zinc-100/80 bg-zinc-50/50 px-5 py-4">
         <div className="flex items-center gap-3">
           <img
             src={logoUrl}
@@ -81,13 +81,27 @@ export function InsightPanel({
       </header>
 
       {error && (
-        <div className="mx-5 mt-4 rounded-xl border border-red-100 bg-red-50/80 px-4 py-3 text-xs leading-relaxed text-red-700">
-          {error}
+        <div className="mx-5 mt-4 shrink-0 rounded-xl border border-red-100 bg-red-50/80 px-4 py-3 text-xs leading-relaxed text-red-700">
+          {error.split(/(https?:\/\/[^\s]+)/g).map((part, i) =>
+            part.match(/^https?:\/\//) ? (
+              <a
+                key={i}
+                href={part}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-red-900"
+              >
+                {part}
+              </a>
+            ) : (
+              part
+            ),
+          )}
         </div>
       )}
 
       {/* ── PANEL CONTENTS ── */}
-      <div className="custom-scrollbar max-h-[70vh] space-y-5 overflow-y-auto px-5 py-4">
+      <div className="custom-scrollbar min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-4">
         {/* TLDR */}
         <section>
           <h3 className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.15em] text-brand-600">

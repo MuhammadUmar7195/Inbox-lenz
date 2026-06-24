@@ -18,11 +18,20 @@ export function PricingCards() {
           </p>
           <ul className="mt-8 space-y-3">
             {PLANS.free.features.map((f) => (
-              <li key={f} className="text-muted flex gap-3 text-sm">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-100 text-xs text-brand-700 dark:bg-brand-950 dark:text-brand-300">
-                  ✓
-                </span>
-                {f}
+              <li
+                key={f.text}
+                className={`flex gap-3 text-sm ${f.included ? "text-muted" : "text-gray-500 dark:text-gray-400"}`}
+              >
+                {f.included ? (
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-100 text-xs text-brand-700 dark:bg-brand-950 dark:text-brand-300">
+                    ✓
+                  </span>
+                ) : (
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xs text-gray-500 dark:bg-zinc-800 dark:text-gray-400">
+                    ✕
+                  </span>
+                )}
+                {f.text}
               </li>
             ))}
           </ul>
@@ -47,11 +56,20 @@ export function PricingCards() {
           </p>
           <ul className="mt-8 space-y-3">
             {PLANS.pro.features.map((f) => (
-              <li key={f} className="text-muted flex gap-3 text-sm">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-600 text-xs text-white dark:bg-brand-500">
-                  ✓
-                </span>
-                {f}
+              <li
+                key={f.text}
+                className={`flex gap-3 text-sm ${f.included ? "text-muted" : "text-gray-500 dark:text-gray-400"}`}
+              >
+                {f.included ? (
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-600 text-xs text-white dark:bg-brand-500">
+                    ✓
+                  </span>
+                ) : (
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xs text-gray-500 dark:bg-zinc-800 dark:text-gray-400">
+                    ✕
+                  </span>
+                )}
+                {f.text}
               </li>
             ))}
           </ul>

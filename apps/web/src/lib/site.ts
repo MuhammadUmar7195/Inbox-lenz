@@ -1,6 +1,7 @@
 export const SITE = {
   name: "Inbox Lenz",
-  tagline: "Turn overloaded email inboxes into actionable knowledge",
+  tagline:
+    "Summarize long email threads, generate smart replies, and extract action items instantly in Gmail and Outlook.",
   supportEmail: "support@inboxlenz.site",
   appUrl: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
 } as const;
@@ -13,10 +14,11 @@ export const PLANS = {
     period: "/ week",
     summaries: "15 summaries per week",
     features: [
-      "Gmail & Outlook support",
-      "Thread TLDR & action items",
-      "Smart reply drafts",
-      "Local cache in extension",
+      { text: "Gmail & Outlook support", included: true },
+      { text: "Thread TLDR & action items", included: true },
+      { text: "Smart reply drafts", included: true },
+      { text: "Local cache in extension", included: true },
+      { text: "Email history resets every week", included: false },
     ],
   },
   pro: {
@@ -27,10 +29,11 @@ export const PLANS = {
     lemonSqueezyVariantId: process.env.NEXT_PUBLIC_LS_VARIANT_ID ?? "",
     summaries: "Unlimited summaries",
     features: [
-      "Everything in Free",
-      "Unlimited summaries",
-      "Priority support",
-      "Early access to new features",
+      { text: "Everything in Free", included: true },
+      { text: "Unlimited summaries", included: true },
+      { text: "Priority support", included: true },
+      { text: "Early access to new features", included: true },
+      { text: "Cannot lose email history", included: true },
     ],
   },
 } as const;
