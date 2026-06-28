@@ -1,4 +1,5 @@
 import { PageHeader } from "@/components/PageHeader";
+import { SITE } from "@/lib/site";
 import type { Metadata } from "next";
 import { SupportForm } from "./SupportForm";
 
@@ -14,6 +15,13 @@ export default function SupportPage() {
         title="Support"
         description="Report a bug, ask about billing, or share feedback. The Inbox Lenz team will get back to you by email."
       />
+
+      <div className="text-muted mt-6 text-lg leading-relaxed">
+        <p>
+          You can also reach out directly to <strong>{SITE.supportEmail}</strong>.
+        </p>
+      </div>
+
       <SupportForm />
     </div>
   );
