@@ -1,3 +1,5 @@
+import { dark } from "@clerk/themes";
+
 export const clerkAppearance = {
   variables: {
     colorPrimary: "#2563eb",
@@ -17,6 +19,7 @@ export const clerkAppearance = {
 };
 
 export const clerkAppearanceDark = {
+  baseTheme: dark,
   ...clerkAppearance,
   variables: {
     ...clerkAppearance.variables,

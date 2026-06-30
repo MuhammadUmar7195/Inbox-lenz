@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@clerk/nextjs": "^6.12.12",
+    "@clerk/themes": "^2.4.57",
     "@inbox-lenz/shared": "workspace:*",
     "@radix-ui/react-dialog": "^1.1.17",
     "clsx": "^2.1.1",
