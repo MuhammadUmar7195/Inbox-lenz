@@ -8,13 +8,7 @@ import { ensureThreadRecord, updateThreadWithInsight } from "./thread-service.js
 import { releaseSummarySlot } from "./usage.js";
 
 type JobState =
-  | "active"
-  | "completed"
-  | "failed"
-  | "waiting"
-  | "delayed"
-  | "pending"
-  | "processing";
+  "active" | "completed" | "failed" | "waiting" | "delayed" | "pending" | "processing";
 
 const MAX_CONCURRENT = config.queueConcurrency;
 let activeWorkers = 0;

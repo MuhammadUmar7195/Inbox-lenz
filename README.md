@@ -38,11 +38,13 @@ inbox-lenz/
 
 ## Quick start
 
-### 1. Infrastructure
+### 1. Docker stack
 
 ```bash
-cd infra && docker compose up -d
+cd infra && docker-compose up -d
 ```
+
+This starts both PostgreSQL and Redis under the Compose project name `inbox-lenz`.
 
 ### 2. Install dependencies
 
