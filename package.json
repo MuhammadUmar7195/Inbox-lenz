@@ -20,9 +20,9 @@
     "version:major": "pnpm -r version major && pnpm install --no-frozen-lockfile"
   },
   "devDependencies": {
-    "@types/node": "^22.20.0",
+    "@types/node": "^22.20.1",
     "concurrently": "^9.2.3",
-    "prettier": "^3.9.4",
+    "prettier": "^3.9.5",
     "prettier-plugin-organize-imports": "^4.3.0",
     "prettier-plugin-tailwindcss": "^0.8.0",
     "typescript": "^5.9.3"
