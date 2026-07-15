@@ -1,7 +1,7 @@
 {
   "name": "@inbox-lenz/extension",
   "displayName": "Inbox Lenz - AI Email Summarizer",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "private": true,
   "description": "Summarize long email threads, generate smart replies, and extract action items instantly in Gmail and Outlook.",
   "scripts": {
@@ -31,14 +31,9 @@
       "https://outlook.live.com/*",
       "https://outlook.office.com/*",
       "https://outlook.office365.com/*",
-      "http://localhost:3001/*",
-      "http://127.0.0.1:3001/*",
-      "http://localhost:3000/*",
-      "http://127.0.0.1:3000/*",
       "https://inboxlenz.site/*",
       "https://www.inboxlenz.site/*",
-      "https://*.inboxlenz.site/*",
-      "https://inbox-lenz.onrender.com/*"
+      "https://*.inboxlenz.site/*"
     ],
     "permissions": [
       "storage",
@@ -47,8 +42,6 @@
     ],
     "externally_connectable": {
       "matches": [
-        "http://localhost:3000/*",
-        "http://127.0.0.1:3000/*",
         "https://inboxlenz.site/*",
         "https://www.inboxlenz.site/*",
         "https://*.inboxlenz.site/*"
