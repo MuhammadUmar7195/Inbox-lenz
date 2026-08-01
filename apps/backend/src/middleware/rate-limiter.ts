@@ -21,7 +21,10 @@ export const globalLimiter = rateLimit({
  */
 export const processLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,
-  max: process.env.NODE_ENV === "development" ? 10000 : Number(process.env.RATE_LIMIT_MAX ?? 60),
+  max:
+    process.env.NODE_ENV === "development"
+      ? 10000
+      : Number(process.env.RATE_LIMIT_MAX ?? 60),
   standardHeaders: true,
   legacyHeaders: false,
   validate: {
