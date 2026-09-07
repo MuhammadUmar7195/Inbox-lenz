@@ -62,6 +62,11 @@ app.use(express.json({ limit: "2mb" }));
 app.use(clerk);
 app.use("/api", apiRouter);
 
+// Health check endpoint to keep Render and Supabase alive
+app.get("/health", (_req, res) => {
+  res.status(200).send("OK");
+});
+
 app.use(
   (
     err: Error,
