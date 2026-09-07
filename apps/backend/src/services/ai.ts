@@ -14,10 +14,10 @@ import {
 } from "./email-parser.js";
 import { REPLY_ENGINE_MASTER_PROMPT } from "./prompts.js";
 
-const groq = config.groqApiKey
+const aiClient = config.aiApiKey
   ? new OpenAI({
-      apiKey: config.groqApiKey,
-      baseURL: "https://api.groq.com/openai/v1",
+      apiKey: config.aiApiKey,
+      baseURL: config.aiBaseUrl,
       defaultHeaders: {
         "Accept-Encoding": "identity",
       },
@@ -25,7 +25,7 @@ const groq = config.groqApiKey
     })
   : null;
 
-const model = config.groqModel;
+const model = config.aiModel;
 
 const INSIGHT_SCHEMA = `{
   "tldr": "string - 2-4 sentence thread summary",
@@ -88,7 +88,7 @@ async function generateReplies(
   tldr: string,
   actionItems: ActionItem[],
 ): Promise<ReplyDraft[]> {
-  if (!groq) return [];
+  if (!aiClient) return [];
 
   const threadText = messages
     .map(
@@ -107,7 +107,7 @@ ${m.body}`,
     .join("\n");
 
   try {
-    const res = await groq.chat.completions.create({
+    const res = await aiClient.chat.completions.create({
       model: model,
       temperature: 0.7,
       response_format: { type: "json_object" },
@@ -145,7 +145,7 @@ export async function generateThreadInsight(
   const duplicateQuestions = detectDuplicateQuestions(messages);
   const chunks = chunkMessages(messages);
 
-  if (!groq) {
+  if (!aiClient) {
     return mockInsight(threadId, messages, duplicateQuestions);
   }
 
@@ -158,7 +158,7 @@ export async function generateThreadInsight(
 
     while (attempts < 2) {
       try {
-        const res = await groq.chat.completions.create({
+        const res = await aiClient.chat.completions.create({
           model: model,
           temperature: 0.3,
           max_tokens: 1500,
@@ -200,7 +200,7 @@ export async function generateThreadInsight(
       ? formatThreadForPrompt(messages.slice(-3))
       : formatThreadForPrompt(messages);
 
-  const mergeRes = await groq.chat.completions.create({
+  const mergeRes = await aiClient.chat.completions.create({
     model: model,
     temperature: 0.2,
     response_format: { type: "json_object" },
