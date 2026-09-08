@@ -1,3 +1,4 @@
+import { GoogleGenerativeAI } from "@google/generative-ai";
 import type {
   ActionItem,
   Contradiction,
@@ -5,7 +6,6 @@ import type {
   ReplyDraft,
   ThreadInsight,
 } from "@inbox-lenz/shared";
-import OpenAI from "openai";
 import { config } from "../config.js";
 import {
   chunkMessages,
@@ -14,18 +14,9 @@ import {
 } from "./email-parser.js";
 import { REPLY_ENGINE_MASTER_PROMPT } from "./prompts.js";
 
-const aiClient = config.aiApiKey
-  ? new OpenAI({
-      apiKey: config.aiApiKey,
-      baseURL: config.aiBaseUrl,
-      defaultHeaders: {
-        "Accept-Encoding": "identity",
-      },
-      timeout: 60000,
-    })
-  : null;
+const genAI = config.aiApiKey ? new GoogleGenerativeAI(config.aiApiKey) : null;
 
-const model = config.aiModel;
+const model = config.aiModel || "gemini-3.5-flash";
 
 const INSIGHT_SCHEMA = `{
   "tldr": "string - 2-4 sentence thread summary",
@@ -88,7 +79,7 @@ async function generateReplies(
   tldr: string,
   actionItems: ActionItem[],
 ): Promise<ReplyDraft[]> {
-  if (!aiClient) return [];
+  if (!genAI) return [];
 
   const threadText = messages
     .map(
@@ -107,15 +98,16 @@ ${m.body}`,
     .join("\n");
 
   try {
-    const res = await aiClient.chat.completions.create({
+    const generativeModel = genAI.getGenerativeModel({
       model: model,
-      temperature: 0.7,
-      response_format: { type: "json_object" },
-      messages: [
-        { role: "system", content: REPLY_ENGINE_MASTER_PROMPT },
-        {
-          role: "user",
-          content: `You are the user in this email thread. Generate 3 smart replies from YOUR side to the latest messages from others.
+      systemInstruction: REPLY_ENGINE_MASTER_PROMPT,
+      generationConfig: {
+        temperature: 0.7,
+        responseMimeType: "application/json",
+      },
+    });
+
+    const prompt = `You are the user in this email thread. Generate 3 smart replies from YOUR side to the latest messages from others. Return a JSON object with a "replies" array.
 
 Subject: ${subject}
 Thread TLDR: ${tldr}
@@ -123,12 +115,10 @@ Identified Action Items:
 ${actionItemsText}
 
 Thread History:
-${threadText}`,
-        },
-      ],
-    });
+${threadText}`;
 
-    const raw = res.choices[0]?.message?.content ?? '{"replies": []}';
+    const res = await generativeModel.generateContent(prompt);
+    const raw = res.response.text() || '{"replies": []}';
     const parsed = JSON.parse(raw);
     return (parsed.replies || []).slice(0, 3);
   } catch (error) {
@@ -145,11 +135,21 @@ export async function generateThreadInsight(
   const duplicateQuestions = detectDuplicateQuestions(messages);
   const chunks = chunkMessages(messages);
 
-  if (!aiClient) {
+  if (!genAI) {
     return mockInsight(threadId, messages, duplicateQuestions);
   }
 
   const chunkSummaries: string[] = [];
+
+  const chunkModel = genAI.getGenerativeModel({
+    model: model,
+    systemInstruction: `You analyze email threads for Inbox Lenz. Extract semantic meaning, unresolved questions, action ownership, deadlines, and contradictions. Return JSON matching: ${INSIGHT_SCHEMA}`,
+    generationConfig: {
+      temperature: 0.3,
+      maxOutputTokens: 1500,
+      responseMimeType: "application/json",
+    },
+  });
 
   for (const chunk of chunks) {
     const threadText = formatThreadForPrompt(chunk);
@@ -158,23 +158,10 @@ export async function generateThreadInsight(
 
     while (attempts < 2) {
       try {
-        const res = await aiClient.chat.completions.create({
-          model: model,
-          temperature: 0.3,
-          max_tokens: 1500,
-          response_format: { type: "json_object" },
-          messages: [
-            {
-              role: "system",
-              content: `You analyze email threads for Inbox Lenz. Extract semantic meaning, unresolved questions, action ownership, deadlines, and contradictions. Return JSON matching: ${INSIGHT_SCHEMA}`,
-            },
-            {
-              role: "user",
-              content: `Subject: ${subject}\n\nThread:\n${threadText}`,
-            },
-          ],
-        });
-        raw = res.choices[0]?.message?.content ?? "{}";
+        const res = await chunkModel.generateContent(
+          `Subject: ${subject}\n\nThread:\n${threadText}`,
+        );
+        raw = res.response.text() || "{}";
         break;
       } catch (err: any) {
         attempts++;
@@ -200,27 +187,21 @@ export async function generateThreadInsight(
       ? formatThreadForPrompt(messages.slice(-3))
       : formatThreadForPrompt(messages);
 
-  const mergeRes = await aiClient.chat.completions.create({
+  const mergeModel = genAI.getGenerativeModel({
     model: model,
-    temperature: 0.2,
-    response_format: { type: "json_object" },
-    messages: [
-      {
-        role: "system",
-        content: `Merge chunk analyses into one structured insight. Detect contradictions between participants. Flag duplicate or unresolved questions. Return JSON: ${INSIGHT_SCHEMA}`,
-      },
-      {
-        role: "user",
-        content: `Subject: ${subject}\nChunk TLDRs:\n${chunkSummaries.join("\n---\n")}\n\nRecent Thread Messages (for context):\n${threadContext}\n\nDuplicate questions detected: ${duplicateQuestions.join("; ") || "none"}`,
-      },
-    ],
+    systemInstruction: `Merge chunk analyses into one structured insight. Detect contradictions between participants. Flag duplicate or unresolved questions. Return JSON: ${INSIGHT_SCHEMA}`,
+    generationConfig: {
+      temperature: 0.2,
+      responseMimeType: "application/json",
+    },
   });
 
   let merged: Partial<ThreadInsight> = {};
   try {
-    merged = JSON.parse(
-      mergeRes.choices[0]?.message?.content ?? "{}",
-    ) as Partial<ThreadInsight>;
+    const mergeRes = await mergeModel.generateContent(
+      `Subject: ${subject}\nChunk TLDRs:\n${chunkSummaries.join("\n---\n")}\n\nRecent Thread Messages (for context):\n${threadContext}\n\nDuplicate questions detected: ${duplicateQuestions.join("; ") || "none"}`,
+    );
+    merged = JSON.parse(mergeRes.response.text() || "{}") as Partial<ThreadInsight>;
   } catch (error) {
     console.error("Failed to parse merge insight response from LLM:", error);
     merged = {

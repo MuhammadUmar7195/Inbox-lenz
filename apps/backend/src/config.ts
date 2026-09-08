@@ -17,7 +17,7 @@ export const config = {
   webUrl: process.env.WEB_URL ?? "http://localhost:3000",
   aiApiKey: process.env.AI_API_KEY ?? process.env.GROQ_API_KEY ?? "",
   aiBaseUrl: process.env.AI_BASE_URL ?? "https://api.groq.com/openai/v1",
-  aiModel: process.env.AI_MODEL ?? process.env.GROQ_MODEL ?? "gemini-1.5-flash",
+  aiModel: process.env.AI_MODEL ?? process.env.GROQ_MODEL ?? "gemini-3.5-flash",
   queueConcurrency: Number(process.env.QUEUE_CONCURRENCY ?? 1),
   queuePollIntervalMs: Number(process.env.QUEUE_POLL_INTERVAL_MS ?? 2000),
   queueStaleJobMs: Number(process.env.QUEUE_STALE_JOB_MS ?? 10 * 60 * 1000),
